@@ -160,6 +160,20 @@ Date: 2026-06-05, checkpoint 2
   scanner.
 - Optional fields: not yet understood by Ullas's own restatement.
 
+### Stage 2 Misconception Repair Card
+
+Wrong model: "TypeScript arranges the data."
+
+Right model: Runtime code arranges, creates, sends, and receives data.
+TypeScript describes the expected shape and checks whether code matches that
+shape. In LaunchGuard, the backend still sends JSON and the frontend still reads
+JSON. TypeScript helps both sides agree that a `ScanReport` should include
+fields like `score: number` and `findings: Finding[]`.
+
+`file?: string` means the `file` field is optional. If it exists, it must be a
+string. If the finding is project-level and has no exact file, the field can be
+missing.
+
 - [ ] Explain `Severity`.
 - [x] Explain `Finding`.
 - [x] Explain `ScanReport`.
