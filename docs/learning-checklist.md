@@ -62,6 +62,27 @@ V1 is local-only because `/api/scan` reads filesystem paths. A public hosted
 version would need a safer architecture, such as a CLI, uploaded archive,
 sandboxed worker, or repository integration.
 
+### Stage 1 Remaining Gaps Card
+
+Browser code cannot directly scan local folders because that would let any
+website read private files from a user's machine. The browser is intentionally
+restricted; server code can use Node.js filesystem APIs because it runs in a
+trusted local/server environment.
+
+`web/src/app/page.tsx` maps to `/` because Next.js uses file-based routing.
+`web/src/app/api/scan/route.ts` maps to `/api/scan` for the same reason.
+Folders and special files define routes.
+
+`web/` keeps the app separate from docs, fixtures, and possible future packages.
+That makes the repo easier to grow. A nested `.git` inside `web/` would be
+confusing because one project would have two histories, and the root repo might
+not track the web app changes the way Ullas expects.
+
+`npm audit fix --force` was not run because it proposed a breaking downgrade of
+Next.js. Package-manager fixes still need human judgment. Missing `npm`/`npx`
+was solved with a local cache bootstrap because that got the project moving
+without changing the whole machine setup.
+
 ### Problem To Understand
 
 - [x] Why building the full SaaS immediately would be risky.
