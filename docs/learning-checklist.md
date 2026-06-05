@@ -175,6 +175,21 @@ fields like `score: number` and `findings: Finding[]`.
 string. If the finding is project-level and has no exact file, the field can be
 missing.
 
+### Stage 2 Closure Quiz
+
+Pending answer from Ullas:
+
+1. Why does `Severity` only allow four values?
+   - A. So TypeScript can automatically fix scanner bugs.
+   - B. So the scanner and UI use the same labels, and the UI can group findings
+     correctly.
+   - C. So the backend does not need to send JSON.
+2. Why share `ScanReport` between backend and frontend?
+   - A. So both sides agree on the report shape and TypeScript can catch
+     mismatches earlier.
+   - B. So the frontend can scan local files directly.
+   - C. So every finding must always have a file and line.
+
 - [ ] Explain `Severity`.
 - [x] Explain `Finding`.
 - [x] Explain `ScanReport`.
