@@ -145,21 +145,24 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 1
+Date: 2026-06-05, checkpoint 2
 
-- Type contract: Partial. Ullas understands that TypeScript helps frontend and
-  backend agree on data, but needs the correction that TypeScript does not move,
-  convert, or "even out" data at runtime. It checks code shapes before/runtime
-  execution, while the actual API still sends JSON.
+- Type contract: Still partial. Ullas described TypeScript as arranging data in
+  the right set. Needs correction: runtime code arranges data; TypeScript
+  describes and checks the expected data shape.
 - Severity: Partial. Ullas understands that severity is restricted to exact
   allowed values, but needs a clearer reason: the UI and scanner need a shared
   controlled vocabulary.
-- Finding, ScanReport, and optional fields: not yet understood by Ullas's own
-  restatement.
+- Finding: Good. Ullas explained that a finding is an issue or anything the
+  scanner found.
+- ScanReport: Good. Ullas explained that a scan report is the full dashboard of
+  results, issues, problems, vulnerabilities, and everything found by the
+  scanner.
+- Optional fields: not yet understood by Ullas's own restatement.
 
 - [ ] Explain `Severity`.
-- [ ] Explain `Finding`.
-- [ ] Explain `ScanReport`.
+- [x] Explain `Finding`.
+- [x] Explain `ScanReport`.
 - [ ] Explain optional fields like `file?: string`.
 - [ ] Explain why frontend and backend sharing a type matters.
 
