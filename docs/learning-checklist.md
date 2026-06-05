@@ -21,7 +21,7 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 3
+Date: 2026-06-05, checkpoint 4
 
 - Scope: Improved. Ullas explained that V1 is local so the tool can be tested
   before adding more complexity.
@@ -36,9 +36,13 @@ Date: 2026-06-05, checkpoint 3
   code reads and passes data with the correct expected types.
 - Project shape: Improved. Ullas explained that `web/` keeps the repo cleaner
   for future use.
-- Still open: nested Git / `--disable-git`, why browsers are blocked from local
-  filesystem scanning, and why the public scan route is dangerous at the
-  filesystem/security level.
+- Browser filesystem boundary: Good enough. Ullas explained that frontend UI
+  code does not have access/permission to scan local system files.
+- Nested Git: Good. Ullas explained that nested Git creates multiple histories
+  for project files, so it was avoided in `web/`.
+- Still open: why the public scan route is dangerous at the filesystem/security
+  level, and the package-manager judgment around audit fixes/local npm
+  bootstrap.
 
 ### Stage 1 Lesson Card
 
@@ -92,7 +96,7 @@ without changing the whole machine setup.
 - [x] Why building the full SaaS immediately would be risky.
 - [x] Why V1 was reduced to a local scanner.
 - [x] Why a local scanner still needs both frontend and backend code.
-- [ ] Why browser code cannot directly do the filesystem scanning.
+- [x] Why browser code cannot directly do the filesystem scanning.
 - [x] Why `web/` was created inside the root repo instead of making the whole
   repo a Next.js app.
 
@@ -102,12 +106,12 @@ without changing the whole machine setup.
 - [x] What TypeScript gives this project.
 - [x] How file-based routing maps `page.tsx` to `/`.
 - [x] How file-based routing maps `app/api/scan/route.ts` to `/api/scan`.
-- [ ] Why `--disable-git` mattered during scaffolding.
+- [x] Why `--disable-git` mattered during scaffolding.
 - [x] Why we kept V1 local-only.
 
 ### Edge Cases / Branches To Understand
 
-- [ ] What would go wrong if `web/` had its own nested `.git`.
+- [x] What would go wrong if `web/` had its own nested `.git`.
 - [ ] What would go wrong if `/api/scan` were deployed publicly as-is.
 - [ ] Why `npm audit fix --force` was not blindly run.
 - [ ] Why missing `npm`/`npx` was solved with a local bootstrap instead of
