@@ -1,0 +1,153 @@
+# LaunchGuard Learning Checklist
+
+This is the running teaching checklist for the LaunchGuard V1 build. Each stage
+is not "done" until Ullas can explain the problem, solution, design decisions,
+edge cases, and broader career relevance in his own words.
+
+## Current Project State
+
+- [x] V1 app scaffolded in `web/`.
+- [x] Local scanner API implemented at `/api/scan`.
+- [x] Scanner checks implemented for secrets, Supabase service role usage, API
+  auth, Stripe webhook signatures, and AI cost controls.
+- [x] Broken fixture added in `fixtures/broken-next-app`.
+- [x] UI verified in browser.
+- [x] Proof screenshot saved at `docs/launchguard-v1-report.png`.
+- [x] Working checkpoint committed: `e5f123d Build LaunchGuard v1 scanner`.
+
+## Stage 1: Scope, Next.js, TypeScript, And Project Shape
+
+Status: In progress.
+
+### Stage 1 Lesson Card
+
+LaunchGuard V1 was intentionally reduced from "full SaaS" to "local scanner"
+because shipped proof matters more than a large unfinished product. The smallest
+useful proof is: enter a local project path, scan files on the server, and show a
+readable report.
+
+Next.js is the app framework. It gives the project a frontend page at
+`web/src/app/page.tsx` and a backend API route at
+`web/src/app/api/scan/route.ts`. The key first principle is that browser code
+handles interaction, while server code handles privileged work like reading local
+files.
+
+TypeScript is the correctness layer. It lets us define shapes like `Finding` and
+`ScanReport` so the scanner and UI agree on what data exists. TypeScript does
+not make the app magically secure, but it catches many shape and state mistakes
+before runtime.
+
+The app lives inside `web/` so the root repo can hold docs, fixtures, and future
+packages. `--disable-git` mattered because a nested `.git` inside `web/` would
+split project history and make commits confusing.
+
+V1 is local-only because `/api/scan` reads filesystem paths. A public hosted
+version would need a safer architecture, such as a CLI, uploaded archive,
+sandboxed worker, or repository integration.
+
+### Problem To Understand
+
+- [ ] Why building the full SaaS immediately would be risky.
+- [ ] Why V1 was reduced to a local scanner.
+- [ ] Why a local scanner still needs both frontend and backend code.
+- [ ] Why browser code cannot directly do the filesystem scanning.
+- [ ] Why `web/` was created inside the root repo instead of making the whole
+  repo a Next.js app.
+
+### Solution To Understand
+
+- [ ] What Next.js gives this project.
+- [ ] What TypeScript gives this project.
+- [ ] How file-based routing maps `page.tsx` to `/`.
+- [ ] How file-based routing maps `app/api/scan/route.ts` to `/api/scan`.
+- [ ] Why `--disable-git` mattered during scaffolding.
+- [ ] Why we kept V1 local-only.
+
+### Edge Cases / Branches To Understand
+
+- [ ] What would go wrong if `web/` had its own nested `.git`.
+- [ ] What would go wrong if `/api/scan` were deployed publicly as-is.
+- [ ] Why `npm audit fix --force` was not blindly run.
+- [ ] Why missing `npm`/`npx` was solved with a local bootstrap instead of
+  changing the whole system.
+
+### Broader Career Context
+
+- [ ] Explain "reduce the idea to shipped proof."
+- [ ] Explain "framework handles app structure; language/types handle correctness."
+- [ ] Explain why local developer tools can become products later, but should
+  first work as small reliable tools.
+
+### Demonstrated Understanding
+
+- [ ] Ullas can restate the Stage 1 mental model.
+- [ ] Ullas can answer at least three why/how questions about Stage 1.
+- [ ] Ullas can point to the key files for frontend and backend entry points.
+
+## Stage 2: Report Types And Data Contracts
+
+Status: Not started.
+
+- [ ] Explain `Severity`.
+- [ ] Explain `Finding`.
+- [ ] Explain `ScanReport`.
+- [ ] Explain optional fields like `file?: string`.
+- [ ] Explain why frontend and backend sharing a type matters.
+
+## Stage 3: File Walker
+
+Status: Not started.
+
+- [ ] Explain recursive directory walking.
+- [ ] Explain ignored folders.
+- [ ] Explain file size and total scan limits.
+- [ ] Explain relative path vs absolute path.
+- [ ] Explain why filesystem code is server-only.
+
+## Stage 4: Scanner Checks
+
+Status: Not started.
+
+- [ ] Explain heuristic checks.
+- [ ] Explain false positives and false negatives.
+- [ ] Explain secret redaction.
+- [ ] Explain client vs server risk.
+- [ ] Explain auth, Stripe webhook, and AI cost-control checks.
+
+## Stage 5: API Route
+
+Status: Not started.
+
+- [ ] Explain `POST`.
+- [ ] Explain request JSON parsing.
+- [ ] Explain `Response.json`.
+- [ ] Explain status codes.
+- [ ] Explain the localhost guard.
+
+## Stage 6: Frontend UI And State
+
+Status: Not started.
+
+- [ ] Explain `"use client"`.
+- [ ] Explain React state.
+- [ ] Explain `ScanState`.
+- [ ] Explain the fetch call.
+- [ ] Explain grouped findings rendering.
+- [ ] Explain clipboard fallback.
+
+## Stage 7: Broken Fixture As Eval
+
+Status: Not started.
+
+- [ ] Explain what an eval is.
+- [ ] Explain why known-bad input helps scanner development.
+- [ ] Explain expected findings from the fixture.
+
+## Stage 8: Verification And Git
+
+Status: Not started.
+
+- [ ] Explain why HTTP 200 is not enough.
+- [ ] Explain lint vs build vs browser verification.
+- [ ] Explain screenshot proof.
+- [ ] Explain small Git commits as durable checkpoints.
