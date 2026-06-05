@@ -145,14 +145,15 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 3
+Date: 2026-06-05, checkpoint 4
 
 - Type contract: Good correction. Ullas explained that TypeScript checks whether
   data is in the right format/shape. Keep reinforcing that runtime code still
   creates and moves the data.
 - Severity: Partial. Ullas understands that severity is restricted to exact
-  allowed values, but needs a clearer reason: the UI and scanner need a shared
-  controlled vocabulary.
+  allowed values, but selected the wrong quiz answer that said TypeScript
+  automatically fixes scanner bugs. Needs correction: `Severity` helps scanner
+  and UI use the same controlled labels; it does not auto-fix bugs.
 - Finding: Good. Ullas explained that a finding is an issue or anything the
   scanner found.
 - ScanReport: Good. Ullas explained that a scan report is the full dashboard of
@@ -177,7 +178,14 @@ missing.
 
 ### Stage 2 Closure Quiz
 
-Pending answer from Ullas:
+Latest answer from Ullas: `1. A`, `2. A`.
+
+Result:
+
+- Question 1 incorrect. Correct answer is B: `Severity` only allows four values
+  so scanner and UI use the same labels and the UI can group findings correctly.
+- Question 2 correct. Sharing `ScanReport` matters so both sides agree on the
+  report shape and TypeScript can catch mismatches earlier.
 
 1. Why does `Severity` only allow four values?
    - A. So TypeScript can automatically fix scanner bugs.
@@ -194,7 +202,7 @@ Pending answer from Ullas:
 - [x] Explain `Finding`.
 - [x] Explain `ScanReport`.
 - [x] Explain optional fields like `file?: string`.
-- [ ] Explain why frontend and backend sharing a type matters.
+- [x] Explain why frontend and backend sharing a type matters.
 
 ## Stage 3: File Walker
 
