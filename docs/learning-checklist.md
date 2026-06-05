@@ -141,7 +141,7 @@ without changing the whole machine setup.
 
 ## Stage 2: Report Types And Data Contracts
 
-Status: In progress.
+Status: Complete.
 
 ### Latest Ullas Restatement
 
@@ -207,7 +207,7 @@ labels aligned.
 
 ## Stage 3: File Walker
 
-Status: In progress.
+Status: Previewed; not yet mastered.
 
 ### Stage 3 Lesson Card
 
