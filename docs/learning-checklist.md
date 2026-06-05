@@ -141,7 +141,21 @@ without changing the whole machine setup.
 
 ## Stage 2: Report Types And Data Contracts
 
-Status: Not started.
+Status: In progress.
+
+### Latest Ullas Restatement
+
+Date: 2026-06-05, checkpoint 1
+
+- Type contract: Partial. Ullas understands that TypeScript helps frontend and
+  backend agree on data, but needs the correction that TypeScript does not move,
+  convert, or "even out" data at runtime. It checks code shapes before/runtime
+  execution, while the actual API still sends JSON.
+- Severity: Partial. Ullas understands that severity is restricted to exact
+  allowed values, but needs a clearer reason: the UI and scanner need a shared
+  controlled vocabulary.
+- Finding, ScanReport, and optional fields: not yet understood by Ullas's own
+  restatement.
 
 - [ ] Explain `Severity`.
 - [ ] Explain `Finding`.
