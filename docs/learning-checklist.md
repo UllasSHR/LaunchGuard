@@ -19,6 +19,18 @@ edge cases, and broader career relevance in his own words.
 
 Status: In progress.
 
+### Latest Ullas Restatement
+
+Date: 2026-06-05
+
+- Next.js: Partial understanding. Ullas identified it as the framework and
+  guessed that it connects frontend and backend.
+- TypeScript: Needs correction. Ullas guessed that TypeScript "gives code back
+  to JavaScript"; the better model is that TypeScript is JavaScript plus a type
+  checker, and the app ultimately runs as JavaScript.
+- Scope, frontend/backend split, `web/`, `--disable-git`, and `/api/scan` safety:
+  not yet understood by Ullas's own restatement.
+
 ### Stage 1 Lesson Card
 
 LaunchGuard V1 was intentionally reduced from "full SaaS" to "local scanner"
