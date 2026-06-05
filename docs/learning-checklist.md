@@ -21,20 +21,24 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 2
+Date: 2026-06-05, checkpoint 3
 
 - Scope: Improved. Ullas explained that V1 is local so the tool can be tested
   before adding more complexity.
-- Frontend/backend split: Good. Ullas explained that `page.tsx` is frontend code
-  and gets data by requesting the backend scan route.
+- Frontend/backend split: Good. Ullas explained that `page.tsx` renders the UI,
+  sends a request to the scan API route, the backend scans files on the server,
+  returns JSON, and the UI shows the report in plain English.
 - Hosted safety: Partial. Ullas knows local scanning is okay but hosted scanning
   is not okay; still needs to restate the filesystem-risk reason.
 - Next.js: Partial-to-good. Ullas identified it as the framework that connects
   frontend and backend.
 - TypeScript: Good correction. Ullas explained that TypeScript checks whether
   code reads and passes data with the correct expected types.
-- Still open: `web/`, `--disable-git`, file-based routing details, and why the
-  public scan route is dangerous at the filesystem/security level.
+- Project shape: Improved. Ullas explained that `web/` keeps the repo cleaner
+  for future use.
+- Still open: nested Git / `--disable-git`, why browsers are blocked from local
+  filesystem scanning, and why the public scan route is dangerous at the
+  filesystem/security level.
 
 ### Stage 1 Lesson Card
 
@@ -89,15 +93,15 @@ without changing the whole machine setup.
 - [x] Why V1 was reduced to a local scanner.
 - [x] Why a local scanner still needs both frontend and backend code.
 - [ ] Why browser code cannot directly do the filesystem scanning.
-- [ ] Why `web/` was created inside the root repo instead of making the whole
+- [x] Why `web/` was created inside the root repo instead of making the whole
   repo a Next.js app.
 
 ### Solution To Understand
 
 - [x] What Next.js gives this project.
 - [x] What TypeScript gives this project.
-- [ ] How file-based routing maps `page.tsx` to `/`.
-- [ ] How file-based routing maps `app/api/scan/route.ts` to `/api/scan`.
+- [x] How file-based routing maps `page.tsx` to `/`.
+- [x] How file-based routing maps `app/api/scan/route.ts` to `/api/scan`.
 - [ ] Why `--disable-git` mattered during scaffolding.
 - [x] Why we kept V1 local-only.
 
@@ -120,7 +124,7 @@ without changing the whole machine setup.
 
 - [ ] Ullas can restate the Stage 1 mental model.
 - [x] Ullas can answer at least three why/how questions about Stage 1.
-- [ ] Ullas can point to the key files for frontend and backend entry points.
+- [x] Ullas can point to the key files for frontend and backend entry points.
 
 ## Stage 2: Report Types And Data Contracts
 
