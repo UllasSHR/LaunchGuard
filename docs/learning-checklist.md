@@ -145,15 +145,13 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 4
+Date: 2026-06-05, checkpoint 5
 
 - Type contract: Good correction. Ullas explained that TypeScript checks whether
   data is in the right format/shape. Keep reinforcing that runtime code still
   creates and moves the data.
-- Severity: Partial. Ullas understands that severity is restricted to exact
-  allowed values, but selected the wrong quiz answer that said TypeScript
-  automatically fixes scanner bugs. Needs correction: `Severity` helps scanner
-  and UI use the same controlled labels; it does not auto-fix bugs.
+- Severity: Good. Ullas explained that severity only allows four values so the
+  scanner and UI use the same labels in the UI.
 - Finding: Good. Ullas explained that a finding is an issue or anything the
   scanner found.
 - ScanReport: Good. Ullas explained that a scan report is the full dashboard of
@@ -187,6 +185,9 @@ Result:
 - Question 2 correct. Sharing `ScanReport` matters so both sides agree on the
   report shape and TypeScript can catch mismatches earlier.
 
+Final retry: Ullas restated the correct idea that severity keeps scanner and UI
+labels aligned.
+
 1. Why does `Severity` only allow four values?
    - A. So TypeScript can automatically fix scanner bugs.
    - B. So the scanner and UI use the same labels, and the UI can group findings
@@ -198,7 +199,7 @@ Result:
    - B. So the frontend can scan local files directly.
    - C. So every finding must always have a file and line.
 
-- [ ] Explain `Severity`.
+- [x] Explain `Severity`.
 - [x] Explain `Finding`.
 - [x] Explain `ScanReport`.
 - [x] Explain optional fields like `file?: string`.
@@ -206,7 +207,27 @@ Result:
 
 ## Stage 3: File Walker
 
-Status: Not started.
+Status: In progress.
+
+### Stage 3 Lesson Card
+
+The file walker is the scanner's intake system. It turns "a project folder path"
+into a list of source files that the checks can inspect.
+
+Key file: `web/src/lib/scanner/fileWalker.ts`.
+
+First principles:
+
+- A project folder is a tree: folders contain files and more folders.
+- Recursive walking means entering a folder, reading its entries, and entering
+  child folders until there are no more useful folders to scan.
+- The scanner must ignore heavy/generated folders like `node_modules`, `.git`,
+  `.next`, `dist`, and `build`, or it will waste time and produce noisy results.
+- Limits protect the tool from reading too much: max files, max single-file
+  bytes, and max total bytes.
+- Absolute paths are for the machine; relative paths are for the report UI.
+- Filesystem walking is server-only because browser code should not have direct
+  access to local folders.
 
 - [ ] Explain recursive directory walking.
 - [ ] Explain ignored folders.
