@@ -17,11 +17,11 @@ edge cases, and broader career relevance in his own words.
 
 ## Stage 1: Scope, Next.js, TypeScript, And Project Shape
 
-Status: In progress.
+Status: Complete.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 4
+Date: 2026-06-05, checkpoint 5
 
 - Scope: Improved. Ullas explained that V1 is local so the tool can be tested
   before adding more complexity.
@@ -40,9 +40,18 @@ Date: 2026-06-05, checkpoint 4
   code does not have access/permission to scan local system files.
 - Nested Git: Good. Ullas explained that nested Git creates multiple histories
   for project files, so it was avoided in `web/`.
-- Still open: why the public scan route is dangerous at the filesystem/security
-  level, and the package-manager judgment around audit fixes/local npm
-  bootstrap.
+- Public scan risk: Good. Ullas explained that public users could scan vulnerable
+  details in local/server folders, including `.env` and confidential data.
+- Package-manager judgment: Good. Ullas explained that `npm audit fix --force`
+  was risky because it wanted to install Next.js into a breaking version.
+
+### Stage 1 Completion Note
+
+Ullas has demonstrated the Stage 1 mental model: keep V1 small, use Next.js for
+the app structure, use TypeScript for correctness checks, keep filesystem work on
+the server, keep the app in `web/` for repo growth, avoid nested Git, and treat
+public filesystem-scanning APIs and force dependency fixes as human-judgment
+decisions.
 
 ### Stage 1 Lesson Card
 
@@ -112,21 +121,21 @@ without changing the whole machine setup.
 ### Edge Cases / Branches To Understand
 
 - [x] What would go wrong if `web/` had its own nested `.git`.
-- [ ] What would go wrong if `/api/scan` were deployed publicly as-is.
-- [ ] Why `npm audit fix --force` was not blindly run.
-- [ ] Why missing `npm`/`npx` was solved with a local bootstrap instead of
+- [x] What would go wrong if `/api/scan` were deployed publicly as-is.
+- [x] Why `npm audit fix --force` was not blindly run.
+- [x] Why missing `npm`/`npx` was solved with a local bootstrap instead of
   changing the whole system.
 
 ### Broader Career Context
 
-- [ ] Explain "reduce the idea to shipped proof."
-- [ ] Explain "framework handles app structure; language/types handle correctness."
-- [ ] Explain why local developer tools can become products later, but should
+- [x] Explain "reduce the idea to shipped proof."
+- [x] Explain "framework handles app structure; language/types handle correctness."
+- [x] Explain why local developer tools can become products later, but should
   first work as small reliable tools.
 
 ### Demonstrated Understanding
 
-- [ ] Ullas can restate the Stage 1 mental model.
+- [x] Ullas can restate the Stage 1 mental model.
 - [x] Ullas can answer at least three why/how questions about Stage 1.
 - [x] Ullas can point to the key files for frontend and backend entry points.
 
