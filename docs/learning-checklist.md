@@ -145,11 +145,11 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05, checkpoint 2
+Date: 2026-06-05, checkpoint 3
 
-- Type contract: Still partial. Ullas described TypeScript as arranging data in
-  the right set. Needs correction: runtime code arranges data; TypeScript
-  describes and checks the expected data shape.
+- Type contract: Good correction. Ullas explained that TypeScript checks whether
+  data is in the right format/shape. Keep reinforcing that runtime code still
+  creates and moves the data.
 - Severity: Partial. Ullas understands that severity is restricted to exact
   allowed values, but needs a clearer reason: the UI and scanner need a shared
   controlled vocabulary.
@@ -158,7 +158,8 @@ Date: 2026-06-05, checkpoint 2
 - ScanReport: Good. Ullas explained that a scan report is the full dashboard of
   results, issues, problems, vulnerabilities, and everything found by the
   scanner.
-- Optional fields: not yet understood by Ullas's own restatement.
+- Optional fields: Good. Ullas explained that `file` is optional. Keep
+  reinforcing that if the field exists, it must still be a string.
 
 ### Stage 2 Misconception Repair Card
 
@@ -177,7 +178,7 @@ missing.
 - [ ] Explain `Severity`.
 - [x] Explain `Finding`.
 - [x] Explain `ScanReport`.
-- [ ] Explain optional fields like `file?: string`.
+- [x] Explain optional fields like `file?: string`.
 - [ ] Explain why frontend and backend sharing a type matters.
 
 ## Stage 3: File Walker
