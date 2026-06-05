@@ -21,15 +21,20 @@ Status: In progress.
 
 ### Latest Ullas Restatement
 
-Date: 2026-06-05
+Date: 2026-06-05, checkpoint 2
 
-- Next.js: Partial understanding. Ullas identified it as the framework and
-  guessed that it connects frontend and backend.
-- TypeScript: Needs correction. Ullas guessed that TypeScript "gives code back
-  to JavaScript"; the better model is that TypeScript is JavaScript plus a type
-  checker, and the app ultimately runs as JavaScript.
-- Scope, frontend/backend split, `web/`, `--disable-git`, and `/api/scan` safety:
-  not yet understood by Ullas's own restatement.
+- Scope: Improved. Ullas explained that V1 is local so the tool can be tested
+  before adding more complexity.
+- Frontend/backend split: Good. Ullas explained that `page.tsx` is frontend code
+  and gets data by requesting the backend scan route.
+- Hosted safety: Partial. Ullas knows local scanning is okay but hosted scanning
+  is not okay; still needs to restate the filesystem-risk reason.
+- Next.js: Partial-to-good. Ullas identified it as the framework that connects
+  frontend and backend.
+- TypeScript: Good correction. Ullas explained that TypeScript checks whether
+  code reads and passes data with the correct expected types.
+- Still open: `web/`, `--disable-git`, file-based routing details, and why the
+  public scan route is dangerous at the filesystem/security level.
 
 ### Stage 1 Lesson Card
 
@@ -59,21 +64,21 @@ sandboxed worker, or repository integration.
 
 ### Problem To Understand
 
-- [ ] Why building the full SaaS immediately would be risky.
-- [ ] Why V1 was reduced to a local scanner.
-- [ ] Why a local scanner still needs both frontend and backend code.
+- [x] Why building the full SaaS immediately would be risky.
+- [x] Why V1 was reduced to a local scanner.
+- [x] Why a local scanner still needs both frontend and backend code.
 - [ ] Why browser code cannot directly do the filesystem scanning.
 - [ ] Why `web/` was created inside the root repo instead of making the whole
   repo a Next.js app.
 
 ### Solution To Understand
 
-- [ ] What Next.js gives this project.
-- [ ] What TypeScript gives this project.
+- [x] What Next.js gives this project.
+- [x] What TypeScript gives this project.
 - [ ] How file-based routing maps `page.tsx` to `/`.
 - [ ] How file-based routing maps `app/api/scan/route.ts` to `/api/scan`.
 - [ ] Why `--disable-git` mattered during scaffolding.
-- [ ] Why we kept V1 local-only.
+- [x] Why we kept V1 local-only.
 
 ### Edge Cases / Branches To Understand
 
@@ -93,7 +98,7 @@ sandboxed worker, or repository integration.
 ### Demonstrated Understanding
 
 - [ ] Ullas can restate the Stage 1 mental model.
-- [ ] Ullas can answer at least three why/how questions about Stage 1.
+- [x] Ullas can answer at least three why/how questions about Stage 1.
 - [ ] Ullas can point to the key files for frontend and backend entry points.
 
 ## Stage 2: Report Types And Data Contracts
