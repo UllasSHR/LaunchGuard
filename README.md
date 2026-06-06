@@ -21,23 +21,65 @@ PATH="$HOME/.cache/codex-local-npm/bin:$HOME/.cache/codex-runtimes/codex-primary
 
 Then open `http://127.0.0.1:3000`.
 
+## Hosted Demo Mode
+
+The default scan target is `demo:broken-next-app`. It runs the scanner against an
+embedded known-bad sample so the app can be deployed publicly without reading
+arbitrary server filesystem paths.
+
+Real project-path scanning is intentionally localhost-only. A hosted request can
+run the demo scan, but it cannot scan `/Users/...`, repo folders, or server
+paths.
+
+## Deploy
+
+Deploy the Next.js app from the `web/` directory. On Vercel, set the project root
+directory to `web`; the existing `build` and `start` scripts are enough for a
+standard Next.js deployment.
+
+Before deploying, run:
+
+```bash
+cd web
+npm run eval:scanner
+npm run lint
+npm run build
+```
+
+## Verify The Scanner
+
+Run the fixture eval whenever scanner checks change:
+
+```bash
+cd web
+npm run eval:scanner
+```
+
+The eval scans `fixtures/broken-next-app` and fails if the expected V1 findings
+disappear. It is a small safety net for future scanner improvements, not a full
+test suite yet.
+
 ## V1 Flow
 
 1. Enter a local project path in the UI.
-2. The frontend posts the path to `/api/scan`.
-3. The API route runs server-only filesystem scanning.
-4. The scanner returns a typed `ScanReport`.
-5. The UI groups findings by severity and shows copyable fix prompts.
+2. Or keep `demo:broken-next-app` to scan the hosted-safe sample.
+3. The frontend posts the path to `/api/scan`.
+4. The API route either runs the demo scan or, on localhost only, runs
+   server-only filesystem scanning.
+5. The scanner returns a typed `ScanReport`.
+6. The UI groups findings by severity and shows copyable fix prompts.
 
 ## Key Files
 
 - `web/src/lib/scanner/types.ts`: report and finding TypeScript contracts.
 - `web/src/lib/scanner/fileWalker.ts`: safe-ish local file collection with size
   limits and ignored folders.
+- `web/src/lib/scanner/demoProject.ts`: hosted-safe demo project source files.
 - `web/src/lib/scanner/checks.ts`: V1 heuristic checks for secrets, Supabase,
   auth, Stripe webhooks, and AI cost controls.
 - `web/src/app/api/scan/route.ts`: localhost-only scan API route.
 - `web/src/app/page.tsx`: interactive scanner UI.
+- `web/scripts/eval-scanner.ts`: known-bad fixture eval for scanner regressions.
 - `fixtures/broken-next-app`: known-bad fixture used as the first scanner eval.
 - `docs/launchguard-v1-report.png`: browser-verified screenshot proof.
 

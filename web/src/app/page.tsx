@@ -6,8 +6,15 @@ import type { Finding, ScanReport, Severity } from "@/lib/scanner/types";
 
 import styles from "./page.module.css";
 
-const defaultProjectPath = "../fixtures/broken-next-app";
+const defaultProjectPath = "demo:broken-next-app";
 const severityOrder: Severity[] = ["critical", "warning", "pass", "info"];
+const coverageItems = ["Secrets", "Auth", "Payments", "AI Cost", "Supabase"];
+const severityLabels: Record<Severity, string> = {
+  critical: "Critical",
+  warning: "Warning",
+  pass: "Passed",
+  info: "Info",
+};
 
 type ScanState =
   | { status: "idle" }
@@ -78,19 +85,52 @@ export default function Home() {
     window.setTimeout(() => setCopyStatus(null), 1600);
   }
 
+  const report = scanState.status === "success" ? scanState.report : null;
+  const scoreTone = report
+    ? report.score >= 80
+      ? "scoreGood"
+      : report.score >= 55
+        ? "scoreWarn"
+        : "scoreDanger"
+    : "scoreNeutral";
+
   return (
     <main className={styles.shell}>
-      <section className={styles.scanPanel}>
-        <div className={styles.brandBlock}>
+      <header className={styles.topbar}>
+        <div className={styles.brand}>
+          <span className={styles.brandMark}>LG</span>
+          <span>LaunchGuard</span>
+        </div>
+        <span className={styles.localBadge}>Demo + local</span>
+      </header>
+
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>LaunchGuard V1</p>
-          <h1>Local launch-readiness scanner</h1>
+          <h1>Ship AI-built apps with fewer ugly surprises.</h1>
+          <p className={styles.heroText}>
+            A launch scanner for the risks that usually get noticed too late:
+            exposed keys, weak API routes, loose webhooks, and runaway AI spend.
+          </p>
+          <div className={styles.coverageRail} aria-label="Scan coverage">
+            {coverageItems.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
         </div>
 
-        <form className={styles.scanForm} onSubmit={runScan}>
+        <form className={styles.commandPanel} onSubmit={runScan}>
+          <div className={styles.commandHeader}>
+            <span className={styles.liveDot} />
+            <div>
+              <p className={styles.commandTitle}>Scan workspace</p>
+              <p className={styles.commandMeta}>Hosted demo or local filesystem check</p>
+            </div>
+          </div>
           <label className={styles.pathLabel} htmlFor="projectPath">
             Project path
           </label>
-          <div className={styles.pathRow}>
+          <div className={styles.pathControl}>
             <input
               id="projectPath"
               value={projectPath}
@@ -98,9 +138,12 @@ export default function Home() {
               spellCheck={false}
             />
             <button type="submit" disabled={scanState.status === "loading"}>
-              {scanState.status === "loading" ? "Scanning" : "Scan"}
+              <span>{scanState.status === "loading" ? "Scanning" : "Scan"}</span>
             </button>
           </div>
+          <p className={styles.pathHint}>
+            Hosted scans use the demo sample. Localhost can scan real project paths.
+          </p>
         </form>
       </section>
 
@@ -108,19 +151,36 @@ export default function Home() {
         <section className={styles.errorPanel}>{scanState.message}</section>
       ) : null}
 
-      {scanState.status === "success" ? (
+      {report ? (
         <section className={styles.report}>
-          <div className={styles.reportHeader}>
+          <div className={styles.reportHero}>
             <div>
               <p className={styles.eyebrow}>Report</p>
-              <h2>{scanState.report.score}/100 launch score</h2>
+              <h2>{report.score}/100 launch score</h2>
               <p className={styles.reportMeta}>
-                {scanState.report.fileCount} files scanned in{" "}
-                {scanState.report.durationMs}ms
+                {report.fileCount} files scanned in {report.durationMs}ms
               </p>
             </div>
-            <div className={styles.scoreDial} aria-label="Launch score">
-              {scanState.report.score}
+            <div
+              className={`${styles.scoreDial} ${styles[scoreTone]}`}
+              aria-label="Launch score"
+            >
+              <span>{report.score}</span>
+              <small>score</small>
+            </div>
+            <div className={styles.scanDetails}>
+              <div>
+                <span>Scanned</span>
+                <strong>{formatBytes(report.scannedBytes)}</strong>
+              </div>
+              <div>
+                <span>Skipped</span>
+                <strong>{report.skippedFileCount}</strong>
+              </div>
+              <div>
+                <span>Checked at</span>
+                <strong>{formatScanTime(report.scannedAt)}</strong>
+              </div>
             </div>
           </div>
 
@@ -129,9 +189,9 @@ export default function Home() {
               <div className={styles.metric} key={severity}>
                 <span className={`${styles.dot} ${styles[severity]}`} />
                 <span className={styles.metricValue}>
-                  {scanState.report.summary[severity]}
+                  {report.summary[severity]}
                 </span>
-                <span className={styles.metricLabel}>{severity}</span>
+                <span className={styles.metricLabel}>{severityLabels[severity]}</span>
               </div>
             ))}
           </div>
@@ -140,15 +200,22 @@ export default function Home() {
             ? severityOrder.map((severity) =>
                 groupedFindings[severity].length > 0 ? (
                   <section className={styles.findingGroup} key={severity}>
-                    <h3>{severity}</h3>
+                    <div className={styles.groupHeader}>
+                      <h3>{severityLabels[severity]}</h3>
+                      <span>{groupedFindings[severity].length}</span>
+                    </div>
                     <div className={styles.findingsList}>
                       {groupedFindings[severity].map((finding) => (
-                        <article className={styles.finding} key={finding.id}>
+                        <article
+                          className={styles.finding}
+                          data-severity={finding.severity}
+                          key={finding.id}
+                        >
                           <div className={styles.findingTop}>
                             <span
                               className={`${styles.badge} ${styles[finding.severity]}`}
                             >
-                              {finding.severity}
+                              {severityLabels[finding.severity]}
                             </span>
                             <span className={styles.category}>{finding.category}</span>
                           </div>
@@ -185,6 +252,25 @@ export default function Home() {
       ) : null}
     </main>
   );
+}
+
+function formatBytes(bytes: number) {
+  if (bytes < 1024) {
+    return `${bytes} B`;
+  }
+
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function formatScanTime(isoDate: string) {
+  return new Intl.DateTimeFormat("en", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(isoDate));
 }
 
 async function copyText(text: string) {

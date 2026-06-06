@@ -1,3 +1,4 @@
+import { DEMO_PROJECT_PATH, scanDemoProject } from "@/lib/scanner/demoProject";
 import { scanProject } from "@/lib/scanner/scanProject";
 
 export const runtime = "nodejs";
@@ -9,13 +10,6 @@ type ScanRequest = {
 export async function POST(request: Request) {
   let body: ScanRequest;
 
-  if (!isLocalRequest(request)) {
-    return Response.json(
-      { error: "LaunchGuard V1 only scans from localhost." },
-      { status: 403 },
-    );
-  }
-
   try {
     body = (await request.json()) as ScanRequest;
   } catch {
@@ -26,8 +20,24 @@ export async function POST(request: Request) {
     return Response.json({ error: "projectPath is required." }, { status: 400 });
   }
 
+  const projectPath = body.projectPath.trim();
+
+  if (projectPath === DEMO_PROJECT_PATH) {
+    return Response.json(scanDemoProject());
+  }
+
+  if (!isLocalRequest(request)) {
+    return Response.json(
+      {
+        error:
+          "Hosted LaunchGuard can only run the safe demo scan. Use demo:broken-next-app, or run locally to scan a real project path.",
+      },
+      { status: 403 },
+    );
+  }
+
   try {
-    const report = await scanProject(body.projectPath.trim());
+    const report = await scanProject(projectPath);
     return Response.json(report);
   } catch (error) {
     return Response.json(

@@ -2,7 +2,12 @@ import path from "node:path";
 
 import { runLaunchChecks } from "./checks";
 import { collectSourceFiles, SCAN_LIMITS } from "./fileWalker";
-import type { ScanReport, Severity, SeverityCounts } from "./types";
+import type {
+  FileScanResult,
+  ScanReport,
+  Severity,
+  SeverityCounts,
+} from "./types";
 
 const severityPenalty: Record<Severity, number> = {
   critical: 25,
@@ -17,6 +22,14 @@ export async function scanProject(projectPath: string): Promise<ScanReport> {
     ? projectPath
     : path.resolve(/*turbopackIgnore: true*/ process.cwd(), projectPath);
   const scanResult = await collectSourceFiles(resolvedPath);
+
+  return createScanReport(scanResult, startedAt);
+}
+
+export function createScanReport(
+  scanResult: FileScanResult,
+  startedAt = Date.now(),
+): ScanReport {
   const findings = runLaunchChecks(scanResult.files);
   const summary = countBySeverity(findings);
   const score = Math.max(

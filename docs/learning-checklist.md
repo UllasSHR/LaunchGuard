@@ -14,6 +14,8 @@ edge cases, and broader career relevance in his own words.
 - [x] UI verified in browser.
 - [x] Proof screenshot saved at `docs/launchguard-v1-report.png`.
 - [x] Working checkpoint committed: `e5f123d Build LaunchGuard v1 scanner`.
+- [x] Scanner eval harness added at `web/scripts/eval-scanner.ts`.
+- [x] Hosted-safe demo scan added with `demo:broken-next-app`.
 
 ## Stage 1: Scope, Next.js, TypeScript, And Project Shape
 
@@ -268,7 +270,7 @@ Status: Not started.
 
 ## Stage 7: Broken Fixture As Eval
 
-Status: Not started.
+Status: Started; eval harness added, not yet mastered.
 
 - [ ] Explain what an eval is.
 - [ ] Explain why known-bad input helps scanner development.

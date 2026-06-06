@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "eval:scanner": "tsx scripts/eval-scanner.ts",
     "start": "next start",
     "lint": "eslint"
   },
@@ -19,6 +20,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
+    "tsx": "^4.22.4",
     "typescript": "^5"
   }
 }
