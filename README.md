@@ -72,6 +72,7 @@ test suite yet.
    or, on localhost only, runs server-only filesystem scanning.
 6. The scanner returns a typed `ScanReport`.
 7. The UI groups findings by severity and shows copyable fix prompts.
+8. The user can download a standalone visual HTML report for saving or sharing.
 
 ## Key Files
 
@@ -80,6 +81,7 @@ test suite yet.
   limits and ignored folders.
 - `web/src/lib/scanner/demoProject.ts`: hosted-safe demo project source files.
 - `web/src/lib/scanner/githubRepo.ts`: hosted-safe public GitHub repo collector.
+- `web/src/lib/report/htmlReport.ts`: standalone HTML report generator.
 - `web/src/lib/scanner/checks.ts`: V1 heuristic checks for secrets, Supabase,
   auth, Stripe webhooks, and AI cost controls.
 - `web/src/app/api/scan/route.ts`: localhost-only scan API route.

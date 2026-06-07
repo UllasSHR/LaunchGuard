@@ -7,11 +7,16 @@
   --line-strong: rgba(191, 219, 254, 0.3);
   --panel: rgba(12, 16, 31, 0.78);
   --panel-strong: rgba(18, 24, 44, 0.92);
+  --card-light: rgba(248, 250, 252, 0.94);
+  --card-light-soft: rgba(226, 232, 240, 0.9);
+  --card-ink: #0b1220;
+  --card-muted: #526071;
+  --card-line: rgba(148, 163, 184, 0.42);
   --accent: #66e8d1;
   --accent-strong: #8b5cf6;
   --ok: #34d399;
   --warn: #f59e0b;
-  --danger: #fb3f6c;
+  --danger: #be123c;
   --info: #60a5fa;
   --shadow-sm: 0 16px 40px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 22px 60px rgba(0, 0, 0, 0.34);

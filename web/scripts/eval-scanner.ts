@@ -1,7 +1,8 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { scanGitHubRepo } from "../src/lib/scanner/githubRepo";
+import { buildHtmlReport, buildReportFileName } from "../src/lib/report/htmlReport";
+import { isGitHubRepoTarget, scanGitHubRepo } from "../src/lib/scanner/githubRepo";
 import { scanProject } from "../src/lib/scanner/scanProject";
 import type { Finding, Severity } from "../src/lib/scanner/types";
 
@@ -95,19 +96,55 @@ async function main() {
     "secret evidence should be redacted",
     summarizeFindings(report.findings),
   );
+  evalHtmlReport(report);
 
   console.log("LaunchGuard scanner eval passed");
   console.log(
     `Scanned ${report.fileCount} files, found ${report.summary.critical} critical and ${report.summary.warning} warning findings.`,
   );
 
+  evalGitHubInputRecognition();
   await evalGitHubRepoScan();
+}
+
+function evalGitHubInputRecognition() {
+  const acceptedTargets = [
+    "https://github.com/example/risky-saas",
+    "github.com/example/risky-saas",
+    "github:example/risky-saas",
+  ];
+
+  for (const target of acceptedTargets) {
+    assert(
+      isGitHubRepoTarget(target),
+      `GitHub-style input should be accepted: ${target}`,
+    );
+  }
+
+  const rejectedTargets = [
+    "/Users/ullassrivastava/Projects/LaunchGuard",
+    "https://gitlab.com/example/risky-saas",
+    "not-a-repo",
+  ];
+
+  for (const target of rejectedTargets) {
+    assert(
+      !isGitHubRepoTarget(target),
+      `non-GitHub input should not be routed as GitHub: ${target}`,
+    );
+  }
+
+  console.log("LaunchGuard GitHub input recognition eval passed");
 }
 
 async function evalGitHubRepoScan() {
   const report = await scanGitHubRepo("https://github.com/example/risky-saas", mockFetch);
 
-  assertEqual(report.projectPath === "https://github.com/example/risky-saas" ? 1 : 0, 1, "GitHub report root");
+  assertStringEqual(
+    report.projectPath,
+    "https://github.com/example/risky-saas",
+    "GitHub report root",
+  );
   assertEqual(report.fileCount, 2, "GitHub scanned file count");
   assertAtLeast(report.summary.critical, 2, "GitHub critical finding count");
   assertAtLeast(report.summary.warning, 1, "GitHub warning finding count");
@@ -131,6 +168,27 @@ async function evalGitHubRepoScan() {
   );
 
   console.log("LaunchGuard GitHub repo eval passed");
+}
+
+function evalHtmlReport(report: Awaited<ReturnType<typeof scanProject>>) {
+  const html = buildHtmlReport(report);
+  const fileName = buildReportFileName(report);
+
+  assertStringIncludes(html, "LaunchGuard report", "HTML report title");
+  assertStringIncludes(html, "Fix First", "HTML report fix-first section");
+  assertStringIncludes(html, "Secret-looking value in client code", "HTML report finding");
+  assertStringIncludes(html, "Fix prompt:", "HTML report fix prompt");
+  assertStringIncludes(html, "[redacted]", "HTML report redacted evidence");
+  assert(
+    !html.includes("sk-proj-"),
+    "HTML report should not include unredacted fixture secret",
+  );
+  assert(
+    fileName.endsWith(".html"),
+    `HTML report filename should end in .html, got ${fileName}`,
+  );
+
+  console.log("LaunchGuard HTML report eval passed");
 }
 
 async function mockFetch(input: string) {
@@ -249,6 +307,17 @@ function assert(condition: boolean, message: string, detail?: string): asserts c
 
 function assertEqual(actual: number, expected: number, label: string) {
   assert(actual === expected, `${label}: expected ${expected}, got ${actual}`);
+}
+
+function assertStringEqual(actual: string, expected: string, label: string) {
+  assert(actual === expected, `${label}: expected ${expected}, got ${actual}`);
+}
+
+function assertStringIncludes(actual: string, expected: string, label: string) {
+  assert(
+    actual.includes(expected),
+    `${label}: expected output to include ${expected}`,
+  );
 }
 
 function assertAtLeast(actual: number, expected: number, label: string) {

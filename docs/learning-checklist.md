@@ -20,6 +20,7 @@ edge cases, and broader career relevance in his own words.
 - [x] Production browser proof saved at `docs/launchguard-public-demo.png` and
   `docs/launchguard-public-demo-mobile.png`.
 - [x] Hosted-safe public GitHub repo URL scanning added.
+- [x] Downloadable standalone HTML report generator added.
 
 ## Stage 1: Scope, Next.js, TypeScript, And Project Shape
 

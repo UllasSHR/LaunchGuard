@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 
+import { buildHtmlReport, buildReportFileName } from "@/lib/report/htmlReport";
 import type { Finding, ScanReport, Severity } from "@/lib/scanner/types";
 
 import styles from "./page.module.css";
@@ -98,6 +99,20 @@ export default function Home() {
     const copied = await copyText(finding.fixPrompt);
     setCopyStatus({ id: finding.id, status: copied ? "copied" : "failed" });
     window.setTimeout(() => setCopyStatus(null), 1600);
+  }
+
+  function downloadReport(reportToDownload: ScanReport) {
+    const html = buildHtmlReport(reportToDownload);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = buildReportFileName(reportToDownload);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
   }
 
   const report = scanState.status === "success" ? scanState.report : null;
@@ -204,6 +219,13 @@ export default function Home() {
               <p className={styles.reportMeta}>
                 {report.fileCount} files scanned in {report.durationMs}ms
               </p>
+              <button
+                className={styles.downloadButton}
+                type="button"
+                onClick={() => downloadReport(report)}
+              >
+                Download HTML report
+              </button>
             </div>
             <div
               className={`${styles.scoreDial} ${styles[scoreTone]}`}
@@ -243,7 +265,11 @@ export default function Home() {
           {groupedFindings
             ? severityOrder.map((severity) =>
                 groupedFindings[severity].length > 0 ? (
-                  <section className={styles.findingGroup} key={severity}>
+                  <section
+                    className={styles.findingGroup}
+                    data-severity={severity}
+                    key={severity}
+                  >
                     <div className={styles.groupHeader}>
                       <h3>{severityLabels[severity]}</h3>
                       <span>{groupedFindings[severity].length}</span>
