@@ -1,18 +1,20 @@
 .shell {
-  width: min(1160px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 36px));
   margin: 0 auto;
-  padding: 22px 0 64px;
+  padding: 18px 0 72px;
 }
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  gap: 20px;
+  min-height: 58px;
   animation: enterUp 520ms ease both;
 }
 
 .brand,
+.navLinks,
 .localBadge,
 .coverageRail span,
 .badge {
@@ -27,25 +29,50 @@
   font-weight: 850;
 }
 
+.brandName {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
 .brandMark {
   display: grid;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   place-items: center;
-  border: 1px solid rgba(17, 24, 39, 0.12);
+  border: 1px solid rgba(102, 232, 209, 0.26);
   border-radius: 8px;
-  background: #111827;
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 900;
+  background: #0e1428;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 950;
+  box-shadow: 0 0 26px rgba(102, 232, 209, 0.16);
+}
+
+.navLinks {
+  gap: 18px;
+  color: var(--muted);
+  font-family: var(--font-geist-mono);
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: lowercase;
+}
+
+.navLinks a {
+  transition: color 160ms ease;
+}
+
+.navLinks a:hover {
+  color: var(--ink);
 }
 
 .localBadge {
-  min-height: 30px;
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  min-height: 31px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.08);
-  color: var(--accent-strong);
+  background: rgba(139, 92, 246, 0.12);
+  color: #e9ddff;
   padding: 0 12px;
   font-size: 0.78rem;
   font-weight: 850;
@@ -53,72 +80,78 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
-  gap: 36px;
-  align-items: end;
-  padding: 72px 0 42px;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 0.86fr) minmax(440px, 1.14fr);
+  gap: 40px;
+  align-items: center;
+  min-height: calc(100vh - 96px);
+  padding: 42px 0 54px;
 }
 
 .heroCopy {
-  max-width: 760px;
+  max-width: 660px;
   animation: enterUp 620ms ease 80ms both;
 }
 
 .eyebrow {
-  margin-bottom: 12px;
+  margin-bottom: 13px;
   color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0;
+  font-family: var(--font-geist-mono);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .heroCopy h1 {
-  max-width: 760px;
   color: var(--ink);
-  font-size: 4.3rem;
-  font-weight: 900;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 4.45rem;
+  font-weight: 800;
   letter-spacing: 0;
-  line-height: 0.95;
+  line-height: 0.91;
+}
+
+.heroCopy h1 em,
+.workflow h2 em {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 800;
+  text-shadow: 0 0 34px rgba(102, 232, 209, 0.18);
+}
+
+.heroCopy h1 span {
+  font-family: var(--font-geist-sans);
+  font-size: 0.9em;
+  font-weight: 950;
 }
 
 .heroText {
-  max-width: 650px;
+  max-width: 610px;
   margin-top: 22px;
   color: var(--muted);
-  font-size: 1.08rem;
-  line-height: 1.65;
+  font-size: 1.04rem;
+  font-weight: 620;
+  line-height: 1.68;
 }
 
-.coverageRail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 28px;
-}
-
-.coverageRail span {
-  min-height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.76);
+.textFlourish {
   color: var(--ink-soft);
-  padding: 0 13px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 700;
 }
 
 .commandPanel {
   display: grid;
-  gap: 18px;
-  border: 1px solid rgba(17, 24, 39, 0.1);
+  gap: 16px;
+  margin-top: 30px;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 252, 255, 0.92)),
+    linear-gradient(180deg, rgba(21, 28, 53, 0.96), rgba(10, 14, 27, 0.88)),
     var(--panel);
-  padding: 20px;
+  padding: 18px;
   box-shadow: var(--shadow-lg);
   animation: enterUp 620ms ease 180ms both;
 }
@@ -134,14 +167,14 @@
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  background: var(--ok);
-  box-shadow: 0 0 0 6px rgba(15, 159, 110, 0.11);
+  background: var(--accent);
+  box-shadow: 0 0 0 6px rgba(102, 232, 209, 0.12);
 }
 
 .liveDot::after {
   position: absolute;
   inset: -7px;
-  border: 1px solid rgba(15, 159, 110, 0.34);
+  border: 1px solid rgba(102, 232, 209, 0.32);
   border-radius: inherit;
   content: "";
   animation: ping 2.6s ease-out infinite;
@@ -149,8 +182,10 @@
 
 .commandTitle {
   color: var(--ink);
-  font-size: 1rem;
-  font-weight: 900;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 0.98rem;
+  font-style: italic;
+  font-weight: 800;
 }
 
 .commandMeta,
@@ -159,24 +194,28 @@
 .reportMeta,
 .category,
 .finding p,
-.scanDetails span {
+.scanDetails span,
+.workflowItem p {
   color: var(--muted);
 }
 
 .commandMeta {
   margin-top: 2px;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
+  font-style: italic;
   font-weight: 700;
 }
 
 .pathLabel {
-  font-size: 0.84rem;
-  font-weight: 850;
+  font-family: var(--font-geist-mono);
+  font-size: 0.82rem;
+  font-weight: 780;
+  text-transform: uppercase;
 }
 
 .pathControl {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
+  grid-template-columns: minmax(0, 1fr) 118px;
   gap: 10px;
 }
 
@@ -190,24 +229,23 @@
 
 .pathControl input {
   width: 100%;
-  border: 1px solid var(--line-strong);
-  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(3, 7, 18, 0.66);
   color: var(--ink);
   padding: 0 14px;
   font-family: var(--font-geist-mono);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   transition:
     border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+    box-shadow 180ms ease;
 }
 
 .pathControl input:focus {
-  border-color: rgba(37, 99, 235, 0.82);
+  border-color: rgba(102, 232, 209, 0.75);
   outline: 0;
   box-shadow:
-    0 0 0 4px rgba(37, 99, 235, 0.12),
-    0 10px 24px rgba(37, 99, 235, 0.08);
+    0 0 0 4px rgba(102, 232, 209, 0.1),
+    0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
 .pathControl button,
@@ -215,8 +253,9 @@
   position: relative;
   overflow: hidden;
   border: 0;
-  background: var(--ink);
-  color: #ffffff;
+  background: #f8fafc;
+  color: #08111f;
+  font-family: var(--font-geist-sans);
   font-weight: 900;
   cursor: pointer;
   transition:
@@ -232,7 +271,7 @@
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(255, 255, 255, 0.22),
+    rgba(102, 232, 209, 0.28),
     transparent
   );
   content: "";
@@ -242,7 +281,7 @@
 .pathControl button:hover,
 .copyButton:hover {
   background: var(--accent);
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 14px 30px rgba(102, 232, 209, 0.2);
   transform: translateY(-1px);
 }
 
@@ -253,7 +292,7 @@
 
 .pathControl button:disabled {
   cursor: wait;
-  opacity: 0.72;
+  opacity: 0.74;
   transform: none;
 }
 
@@ -262,18 +301,102 @@
 }
 
 .pathHint {
-  margin-top: -6px;
+  margin-top: -3px;
   font-size: 0.78rem;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.48;
+}
+
+.pathHint code {
+  color: #c9f9ef;
+  font-family: var(--font-geist-mono);
+  font-size: 0.78rem;
+}
+
+.coverageRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.coverageRail span {
+  min-height: 33px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--ink-soft);
+  padding: 0 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.visualStage {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  background: #070b14;
+  box-shadow: var(--shadow-lg);
+  animation: enterUp 700ms ease 160ms both;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.visualStage::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 13, 0.05), rgba(5, 7, 13, 0.32)),
+    linear-gradient(90deg, rgba(5, 7, 13, 0.3), transparent 42%);
+  content: "";
+  pointer-events: none;
+}
+
+.visualOverlay {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 178px;
+  border: 1px solid rgba(251, 63, 108, 0.35);
+  border-radius: 8px;
+  background: rgba(6, 9, 19, 0.78);
+  padding: 14px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+}
+
+.visualOverlay span,
+.visualOverlay small {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.visualOverlay strong {
+  color: #ffe3ea;
+  font-size: 1.45rem;
+  font-weight: 950;
+  line-height: 1;
 }
 
 .errorPanel {
-  margin-top: 22px;
-  border: 1px solid rgba(225, 29, 72, 0.25);
+  margin-top: 10px;
+  border: 1px solid rgba(251, 63, 108, 0.35);
   border-radius: 8px;
-  background: #fff7f9;
-  color: #9f1239;
+  background: rgba(65, 12, 26, 0.72);
+  color: #ffd7e0;
   padding: 15px 16px;
   font-weight: 800;
   animation: enterUp 360ms ease both;
@@ -281,85 +404,89 @@
 
 .report {
   display: grid;
-  gap: 22px;
-  padding-top: 28px;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
   animation: enterUp 520ms ease both;
 }
 
 .reportHero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px minmax(220px, 270px);
+  grid-template-columns: minmax(0, 1fr) 126px minmax(220px, 270px);
   gap: 22px;
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(244, 247, 251, 0.92)),
-    var(--panel);
+    linear-gradient(135deg, rgba(21, 28, 53, 0.94), rgba(8, 12, 24, 0.94)),
+    var(--panel-strong);
   padding: 22px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .reportHero h2 {
   color: var(--ink);
-  font-size: 2.25rem;
-  font-weight: 900;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.3rem;
+  font-weight: 800;
   letter-spacing: 0;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .reportMeta {
   margin-top: 8px;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 650;
 }
 
 .scoreDial {
   display: grid;
-  width: 118px;
-  height: 118px;
+  width: 112px;
+  height: 112px;
   place-items: center;
-  border: 1px solid rgba(17, 24, 39, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 999px;
   background:
-    conic-gradient(var(--accent) 0deg, var(--accent) 62deg, #e8edf5 62deg),
-    #ffffff;
+    conic-gradient(var(--accent) 0deg, var(--accent) 62deg, #222b42 62deg),
+    #0b1224;
   box-shadow:
-    inset 0 0 0 10px #ffffff,
-    0 18px 45px rgba(15, 23, 42, 0.12);
+    inset 0 0 0 10px #0b1224,
+    0 18px 45px rgba(0, 0, 0, 0.36);
 }
 
 .scoreDial span {
   color: var(--ink);
-  font-size: 2.1rem;
-  font-weight: 950;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 800;
   line-height: 0.95;
 }
 
 .scoreDial small {
-  margin-top: -18px;
+  margin-top: -16px;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 850;
   text-transform: uppercase;
 }
 
 .scoreGood {
   background:
-    conic-gradient(var(--ok) 0deg, var(--ok) 300deg, #e8edf5 300deg),
-    #ffffff;
+    conic-gradient(var(--ok) 0deg, var(--ok) 300deg, #222b42 300deg),
+    #0b1224;
 }
 
 .scoreWarn {
   background:
-    conic-gradient(var(--warn) 0deg, var(--warn) 205deg, #e8edf5 205deg),
-    #ffffff;
+    conic-gradient(var(--warn) 0deg, var(--warn) 205deg, #222b42 205deg),
+    #0b1224;
 }
 
 .scoreDanger {
   background:
-    conic-gradient(var(--danger) 0deg, var(--danger) 22deg, #e8edf5 22deg),
-    #ffffff;
+    conic-gradient(var(--danger) 0deg, var(--danger) 22deg, #222b42 22deg),
+    #0b1224;
 }
 
 .scanDetails {
@@ -377,13 +504,13 @@
 }
 
 .scanDetails span {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
 }
 
 .scanDetails strong {
   color: var(--ink);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 900;
 }
 
@@ -398,11 +525,11 @@
   grid-template-columns: 14px 1fr;
   gap: 4px 10px;
   align-items: center;
-  min-height: 92px;
+  min-height: 88px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.84);
-  padding: 16px;
+  background: rgba(13, 18, 35, 0.82);
+  padding: 15px;
   box-shadow: var(--shadow-sm);
   transition:
     border-color 180ms ease,
@@ -411,7 +538,7 @@
 }
 
 .metric:hover {
-  border-color: rgba(37, 99, 235, 0.22);
+  border-color: rgba(102, 232, 209, 0.24);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
@@ -424,15 +551,17 @@
 
 .metricValue {
   color: var(--ink);
-  font-size: 1.9rem;
-  font-weight: 950;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.85rem;
+  font-style: italic;
+  font-weight: 800;
   line-height: 1;
 }
 
 .metricLabel {
   grid-column: 2;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -451,19 +580,21 @@
 
 .groupHeader h3 {
   color: var(--ink);
-  font-size: 1.05rem;
-  font-weight: 950;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  font-weight: 800;
 }
 
 .groupHeader span {
   min-width: 28px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #ffffff;
+  background: rgba(15, 23, 42, 0.82);
   color: var(--muted);
   padding: 3px 10px;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 900;
 }
 
@@ -479,7 +610,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(11, 16, 30, 0.86);
   padding: 18px 18px 18px 20px;
   box-shadow: var(--shadow-sm);
   transition:
@@ -497,7 +628,7 @@
 }
 
 .finding:hover {
-  border-color: rgba(37, 99, 235, 0.22);
+  border-color: rgba(102, 232, 209, 0.22);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
@@ -510,25 +641,26 @@
 }
 
 .badge {
-  min-height: 25px;
+  min-height: 24px;
   border-radius: 999px;
   padding: 0 10px;
-  color: #ffffff;
-  font-size: 0.72rem;
+  color: #07111f;
+  font-size: 0.7rem;
   font-weight: 950;
   text-transform: uppercase;
 }
 
 .category {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 850;
 }
 
 .finding h4 {
   max-width: 780px;
   color: var(--ink);
-  font-size: 1.08rem;
-  font-weight: 900;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.04rem;
+  font-weight: 800;
   line-height: 1.3;
 }
 
@@ -540,7 +672,7 @@
 .fileRef {
   color: var(--ink-soft) !important;
   font-family: var(--font-geist-mono);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
@@ -548,21 +680,21 @@
 .evidence {
   max-width: 100%;
   overflow-x: auto;
-  border: 1px solid #d6deea;
+  border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 8px;
-  background: #f8fafc;
-  color: #1f2937;
+  background: rgba(2, 6, 23, 0.72);
+  color: #dbeafe;
   padding: 11px 12px;
   font-family: var(--font-geist-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .copyButton {
   justify-self: start;
   min-height: 38px;
   padding: 0 13px;
-  background: #111827;
-  font-size: 0.86rem;
+  background: rgba(248, 250, 252, 0.94);
+  font-size: 0.84rem;
 }
 
 .critical {
@@ -595,6 +727,54 @@
 
 .finding[data-severity="info"]::before {
   background: var(--info);
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.68fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  margin-top: 58px;
+  padding-top: 34px;
+}
+
+.workflow h2 {
+  max-width: 360px;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workflowItem {
+  min-height: 160px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(12, 17, 33, 0.78);
+  padding: 16px;
+}
+
+.workflowItem h3 {
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 0.98rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.workflowItem p {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.58;
 }
 
 @keyframes enterUp {
@@ -638,23 +818,28 @@
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1020px) {
   .hero {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 52px;
+    min-height: auto;
+    padding-top: 42px;
+  }
+
+  .heroCopy {
+    max-width: 760px;
   }
 
   .heroCopy h1 {
     font-size: 3.35rem;
   }
 
-  .commandPanel {
-    max-width: 680px;
+  .visualStage,
+  .heroImage {
+    min-height: 430px;
   }
 
   .reportHero {
-    grid-template-columns: minmax(0, 1fr) 128px;
+    grid-template-columns: minmax(0, 1fr) 126px;
   }
 
   .scanDetails {
@@ -670,16 +855,29 @@
     display: grid;
     gap: 5px;
   }
+
+  .workflow {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 760px) {
   .shell {
-    width: min(100% - 24px, 1160px);
-    padding-bottom: 44px;
+    width: min(100% - 24px, 1180px);
+    padding-bottom: 48px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .navLinks {
+    display: none;
   }
 
   .hero {
-    padding: 42px 0 34px;
+    gap: 30px;
+    padding: 34px 0 42px;
   }
 
   .heroCopy h1 {
@@ -688,23 +886,33 @@
   }
 
   .heroText {
-    font-size: 1rem;
-  }
-
-  .metricsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .topbar {
-    align-items: flex-start;
+    font-size: 0.98rem;
   }
 
   .pathControl,
   .reportHero,
-  .scanDetails {
+  .scanDetails,
+  .workflowGrid {
     grid-template-columns: 1fr;
+  }
+
+  .pathControl button {
+    min-height: 48px;
+  }
+
+  .visualStage,
+  .heroImage {
+    min-height: 320px;
+  }
+
+  .visualOverlay {
+    right: 12px;
+    bottom: 12px;
+    min-width: 150px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .reportHero {
@@ -715,13 +923,23 @@
     width: 104px;
     height: 104px;
   }
+}
+
+@media (max-width: 500px) {
+  .heroCopy h1 {
+    font-size: 2.22rem;
+  }
+
+  .commandPanel {
+    padding: 15px;
+  }
 
   .metricsGrid {
     gap: 10px;
   }
 
   .metric {
-    min-height: 86px;
+    min-height: 82px;
     padding: 14px;
   }
 }
@@ -730,6 +948,7 @@
   .topbar,
   .heroCopy,
   .commandPanel,
+  .visualStage,
   .errorPanel,
   .report,
   .liveDot::after,
@@ -737,6 +956,7 @@
     animation: none;
   }
 
+  .navLinks a,
   .pathControl input,
   .pathControl button,
   .copyButton,

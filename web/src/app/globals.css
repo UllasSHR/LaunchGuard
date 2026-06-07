@@ -1,20 +1,21 @@
 :root {
-  --background: #f7f9fc;
-  --ink: #111827;
-  --ink-soft: #263244;
-  --muted: #647084;
-  --line: #dce3ed;
-  --line-strong: #c6d0df;
-  --panel: #ffffff;
-  --accent: #2563eb;
-  --accent-strong: #1d4ed8;
-  --ok: #0f9f6e;
-  --warn: #c27a16;
-  --danger: #e11d48;
-  --info: #7c3aed;
-  --shadow-sm: 0 12px 28px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.14);
+  --background: #05070d;
+  --ink: #f8fafc;
+  --ink-soft: #dbe7ff;
+  --muted: #8d9bb7;
+  --line: rgba(148, 163, 184, 0.2);
+  --line-strong: rgba(191, 219, 254, 0.3);
+  --panel: rgba(12, 16, 31, 0.78);
+  --panel-strong: rgba(18, 24, 44, 0.92);
+  --accent: #66e8d1;
+  --accent-strong: #8b5cf6;
+  --ok: #34d399;
+  --warn: #f59e0b;
+  --danger: #fb3f6c;
+  --info: #60a5fa;
+  --shadow-sm: 0 16px 40px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 22px 60px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 34px 100px rgba(0, 0, 0, 0.5);
 }
 
 html {
@@ -33,9 +34,13 @@ body {
   flex-direction: column;
   color: var(--ink);
   background:
-    linear-gradient(180deg, #ffffff 0%, var(--background) 34%, #eef3f9 100%),
+    linear-gradient(180deg, #0a0d18 0%, var(--background) 46%, #071426 100%),
     var(--background);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-feature-settings:
+    "liga" 1,
+    "kern" 1,
+    "ss01" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

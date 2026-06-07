@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 
 import type { Finding, ScanReport, Severity } from "@/lib/scanner/types";
@@ -8,7 +9,21 @@ import styles from "./page.module.css";
 
 const defaultProjectPath = "demo:broken-next-app";
 const severityOrder: Severity[] = ["critical", "warning", "pass", "info"];
-const coverageItems = ["Secrets", "Auth", "Payments", "AI Cost", "Supabase"];
+const coverageItems = ["Secrets", "Auth", "Payments", "AI cost", "Supabase"];
+const workflowItems = [
+  {
+    title: "Point at a repo",
+    text: "Use the hosted demo, paste a public GitHub URL, or run locally for private disk paths.",
+  },
+  {
+    title: "Trace launch risks",
+    text: "The scanner checks files for exposed keys, weak routes, unsigned webhooks, and uncapped AI calls.",
+  },
+  {
+    title: "Ship with fixes",
+    text: "Every finding returns impact, evidence, and a fix prompt you can hand back to an agent.",
+  },
+];
 const severityLabels: Record<Severity, string> = {
   critical: "Critical",
   warning: "Warning",
@@ -99,19 +114,59 @@ export default function Home() {
       <header className={styles.topbar}>
         <div className={styles.brand}>
           <span className={styles.brandMark}>LG</span>
-          <span>LaunchGuard</span>
+          <span className={styles.brandName}>LaunchGuard</span>
         </div>
-        <span className={styles.localBadge}>Demo + local</span>
+        <nav className={styles.navLinks} aria-label="Primary navigation">
+          <a href="#scan">Scan</a>
+          <a href="#report">Report</a>
+          <a href="#workflow">Workflow</a>
+        </nav>
+        <span className={styles.localBadge}>Public demo</span>
       </header>
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>LaunchGuard V1</p>
-          <h1>Ship AI-built apps with fewer ugly surprises.</h1>
+          <p className={styles.eyebrow}>Pre-deploy risk scanner</p>
+          <h1>
+            Find <em>launch blockers</em> before{" "}
+            <span>AI-built apps</span> go live.
+          </h1>
           <p className={styles.heroText}>
-            A launch scanner for the risks that usually get noticed too late:
-            exposed keys, weak API routes, loose webhooks, and runaway AI spend.
+            LaunchGuard turns a codebase into a{" "}
+            <em className={styles.textFlourish}>plain-English</em> launch
+            report: secrets, auth gaps, payment webhooks, AI spend controls,
+            and the fix prompts to clean them up.
           </p>
+
+          <form id="scan" className={styles.commandPanel} onSubmit={runScan}>
+            <div className={styles.commandHeader}>
+              <span className={styles.liveDot} />
+              <div>
+                <p className={styles.commandTitle}>Scan launch risk</p>
+                <p className={styles.commandMeta}>Demo, public GitHub, or localhost path</p>
+              </div>
+            </div>
+            <label className={styles.pathLabel} htmlFor="projectPath">
+              Scan target
+            </label>
+            <div className={styles.pathControl}>
+              <input
+                id="projectPath"
+                placeholder="https://github.com/owner/repo"
+                value={projectPath}
+                onChange={(event) => setProjectPath(event.target.value)}
+                spellCheck={false}
+              />
+              <button type="submit" disabled={scanState.status === "loading"}>
+                <span>{scanState.status === "loading" ? "Scanning" : "Run scan"}</span>
+              </button>
+            </div>
+            <p className={styles.pathHint}>
+              Public hosting accepts <code>demo:broken-next-app</code> or a
+              public GitHub repo URL. Localhost can still scan real folders.
+            </p>
+          </form>
+
           <div className={styles.coverageRail} aria-label="Scan coverage">
             {coverageItems.map((item) => (
               <span key={item}>{item}</span>
@@ -119,32 +174,21 @@ export default function Home() {
           </div>
         </div>
 
-        <form className={styles.commandPanel} onSubmit={runScan}>
-          <div className={styles.commandHeader}>
-            <span className={styles.liveDot} />
-            <div>
-              <p className={styles.commandTitle}>Scan workspace</p>
-              <p className={styles.commandMeta}>Hosted demo or local filesystem check</p>
-            </div>
+        <div className={styles.visualStage} aria-label="Repository risk map preview">
+          <Image
+            className={styles.heroImage}
+            src="/launchguard-risk-map.png"
+            alt="Abstract repository scan map with risk markers and deployment checks"
+            width={1717}
+            height={916}
+            priority
+          />
+          <div className={styles.visualOverlay}>
+            <span>Demo report</span>
+            <strong>4 critical</strong>
+            <small>2 warnings / 6 files</small>
           </div>
-          <label className={styles.pathLabel} htmlFor="projectPath">
-            Project path
-          </label>
-          <div className={styles.pathControl}>
-            <input
-              id="projectPath"
-              value={projectPath}
-              onChange={(event) => setProjectPath(event.target.value)}
-              spellCheck={false}
-            />
-            <button type="submit" disabled={scanState.status === "loading"}>
-              <span>{scanState.status === "loading" ? "Scanning" : "Scan"}</span>
-            </button>
-          </div>
-          <p className={styles.pathHint}>
-            Hosted scans use the demo sample. Localhost can scan real project paths.
-          </p>
-        </form>
+        </div>
       </section>
 
       {scanState.status === "error" ? (
@@ -152,7 +196,7 @@ export default function Home() {
       ) : null}
 
       {report ? (
-        <section className={styles.report}>
+        <section id="report" className={styles.report}>
           <div className={styles.reportHero}>
             <div>
               <p className={styles.eyebrow}>Report</p>
@@ -250,6 +294,23 @@ export default function Home() {
             : null}
         </section>
       ) : null}
+
+      <section id="workflow" className={styles.workflow}>
+        <div>
+          <p className={styles.eyebrow}>How it becomes the real product</p>
+          <h2>
+            From <em>repo</em> to launch report.
+          </h2>
+        </div>
+        <div className={styles.workflowGrid}>
+          {workflowItems.map((item) => (
+            <article className={styles.workflowItem} key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

@@ -120,12 +120,16 @@ export async function collectSourceFiles(inputPath: string): Promise<FileScanRes
   };
 }
 
-function isScannableFile(fileName: string) {
+export function isScannableFile(fileName: string) {
   if (fileName === ".env" || fileName.startsWith(".env.")) {
     return true;
   }
 
   return SCANNABLE_EXTENSIONS.has(path.extname(fileName));
+}
+
+export function hasIgnoredDirectory(relativePath: string) {
+  return relativePath.split(/[\\/]/).some((part) => IGNORED_DIRS.has(part));
 }
 
 function normalizeRelativePath(root: string, absolutePath: string) {

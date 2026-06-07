@@ -1,4 +1,5 @@
 import { DEMO_PROJECT_PATH, scanDemoProject } from "@/lib/scanner/demoProject";
+import { isGitHubRepoTarget, scanGitHubRepo } from "@/lib/scanner/githubRepo";
 import { scanProject } from "@/lib/scanner/scanProject";
 
 export const runtime = "nodejs";
@@ -26,11 +27,28 @@ export async function POST(request: Request) {
     return Response.json(scanDemoProject());
   }
 
+  if (isGitHubRepoTarget(projectPath)) {
+    try {
+      const report = await scanGitHubRepo(projectPath);
+      return Response.json(report);
+    } catch (error) {
+      return Response.json(
+        {
+          error:
+            error instanceof Error
+              ? error.message
+              : "LaunchGuard could not scan that GitHub repository.",
+        },
+        { status: 400 },
+      );
+    }
+  }
+
   if (!isLocalRequest(request)) {
     return Response.json(
       {
         error:
-          "Hosted LaunchGuard can only run the safe demo scan. Use demo:broken-next-app, or run locally to scan a real project path.",
+          "Hosted LaunchGuard only accepts demo scans or public GitHub repository URLs. Run locally to scan a real project path.",
       },
       { status: 403 },
     );

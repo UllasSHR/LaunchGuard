@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { scanGitHubRepo } from "../src/lib/scanner/githubRepo";
 import { scanProject } from "../src/lib/scanner/scanProject";
 import type { Finding, Severity } from "../src/lib/scanner/types";
 
@@ -99,6 +100,129 @@ async function main() {
   console.log(
     `Scanned ${report.fileCount} files, found ${report.summary.critical} critical and ${report.summary.warning} warning findings.`,
   );
+
+  await evalGitHubRepoScan();
+}
+
+async function evalGitHubRepoScan() {
+  const report = await scanGitHubRepo("https://github.com/example/risky-saas", mockFetch);
+
+  assertEqual(report.projectPath === "https://github.com/example/risky-saas" ? 1 : 0, 1, "GitHub report root");
+  assertEqual(report.fileCount, 2, "GitHub scanned file count");
+  assertAtLeast(report.summary.critical, 2, "GitHub critical finding count");
+  assertAtLeast(report.summary.warning, 1, "GitHub warning finding count");
+  assertEqual(report.limits.maxFiles, 60, "GitHub hosted file limit");
+
+  const secretFinding = report.findings.find(
+    (finding) =>
+      finding.title === "Secret-looking value in client code" &&
+      finding.file === "src/components/ClientWidget.tsx",
+  );
+
+  assert(
+    secretFinding !== undefined,
+    "GitHub scan should detect client secret fixture",
+    summarizeFindings(report.findings),
+  );
+  assert(
+    secretFinding.evidence?.includes("[redacted]") === true,
+    "GitHub scan should redact secret evidence",
+    secretFinding.evidence ?? "No evidence returned.",
+  );
+
+  console.log("LaunchGuard GitHub repo eval passed");
+}
+
+async function mockFetch(input: string) {
+  const url = input.toString();
+
+  if (url === "https://api.github.com/repos/example/risky-saas") {
+    return jsonResponse({
+      default_branch: "main",
+      full_name: "example/risky-saas",
+      html_url: "https://github.com/example/risky-saas",
+      private: false,
+    });
+  }
+
+  if (
+    url ===
+    "https://api.github.com/repos/example/risky-saas/git/trees/main?recursive=1"
+  ) {
+    return jsonResponse({
+      tree: [
+        {
+          path: "src/app/api/ai/chat/route.ts",
+          type: "blob",
+          size: githubFixtureFiles.aiRoute.length,
+        },
+        {
+          path: "src/components/ClientWidget.tsx",
+          type: "blob",
+          size: githubFixtureFiles.clientWidget.length,
+        },
+        {
+          path: "node_modules/noise/index.js",
+          type: "blob",
+          size: 100,
+        },
+      ],
+      truncated: false,
+    });
+  }
+
+  if (
+    url ===
+    "https://raw.githubusercontent.com/example/risky-saas/main/src/app/api/ai/chat/route.ts"
+  ) {
+    return textResponse(githubFixtureFiles.aiRoute);
+  }
+
+  if (
+    url ===
+    "https://raw.githubusercontent.com/example/risky-saas/main/src/components/ClientWidget.tsx"
+  ) {
+    return textResponse(githubFixtureFiles.clientWidget);
+  }
+
+  return new Response("Not found", { status: 404 });
+}
+
+const githubFixtureFiles = {
+  aiRoute: `import OpenAI from "openai";
+
+const openai = new OpenAI();
+
+export async function POST(request: Request) {
+  const { prompt } = await request.json();
+  const response = await openai.chat.completions.create({
+    model: "gpt-4.1",
+    messages: [{ role: "user", content: prompt }],
+  });
+
+  return Response.json({ text: response.choices[0]?.message.content });
+}
+`,
+  clientWidget: `"use client";
+
+const openAiKey = "sk-proj-githubfixture000000000000000000000000";
+
+export function ClientWidget() {
+  return <p>{openAiKey.slice(0, 8)}</p>;
+}
+`,
+};
+
+function jsonResponse(body: unknown) {
+  return new Response(JSON.stringify(body), {
+    headers: {
+      "content-type": "application/json",
+    },
+  });
+}
+
+function textResponse(body: string) {
+  return new Response(body);
 }
 
 function findExpectedFinding(findings: Finding[], expected: ExpectedFinding) {

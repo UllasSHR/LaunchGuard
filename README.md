@@ -21,15 +21,18 @@ PATH="$HOME/.cache/codex-local-npm/bin:$HOME/.cache/codex-runtimes/codex-primary
 
 Then open `http://127.0.0.1:3000`.
 
-## Hosted Demo Mode
+## Hosted Scan Inputs
 
 The default scan target is `demo:broken-next-app`. It runs the scanner against an
 embedded known-bad sample so the app can be deployed publicly without reading
 arbitrary server filesystem paths.
 
-Real project-path scanning is intentionally localhost-only. A hosted request can
-run the demo scan, but it cannot scan `/Users/...`, repo folders, or server
-paths.
+Hosted requests can also scan public GitHub repository URLs, such as
+`https://github.com/owner/repo`. LaunchGuard fetches a bounded source file list
+through GitHub and runs the same checks against those fetched files.
+
+Real project-path scanning is intentionally localhost-only. A hosted request
+cannot scan `/Users/...`, repo folders, or server paths.
 
 ## Deploy
 
@@ -63,11 +66,12 @@ test suite yet.
 
 1. Enter a local project path in the UI.
 2. Or keep `demo:broken-next-app` to scan the hosted-safe sample.
-3. The frontend posts the path to `/api/scan`.
-4. The API route either runs the demo scan or, on localhost only, runs
-   server-only filesystem scanning.
-5. The scanner returns a typed `ScanReport`.
-6. The UI groups findings by severity and shows copyable fix prompts.
+3. Or paste a public GitHub repository URL for hosted-safe repo scanning.
+4. The frontend posts the target to `/api/scan`.
+5. The API route either runs the demo scan, fetches bounded public GitHub files,
+   or, on localhost only, runs server-only filesystem scanning.
+6. The scanner returns a typed `ScanReport`.
+7. The UI groups findings by severity and shows copyable fix prompts.
 
 ## Key Files
 
@@ -75,6 +79,7 @@ test suite yet.
 - `web/src/lib/scanner/fileWalker.ts`: safe-ish local file collection with size
   limits and ignored folders.
 - `web/src/lib/scanner/demoProject.ts`: hosted-safe demo project source files.
+- `web/src/lib/scanner/githubRepo.ts`: hosted-safe public GitHub repo collector.
 - `web/src/lib/scanner/checks.ts`: V1 heuristic checks for secrets, Supabase,
   auth, Stripe webhooks, and AI cost controls.
 - `web/src/app/api/scan/route.ts`: localhost-only scan API route.
@@ -82,6 +87,9 @@ test suite yet.
 - `web/scripts/eval-scanner.ts`: known-bad fixture eval for scanner regressions.
 - `fixtures/broken-next-app`: known-bad fixture used as the first scanner eval.
 - `docs/launchguard-v1-report.png`: browser-verified screenshot proof.
+- `docs/launchguard-public-demo.png`: production-verified public demo proof.
+- `docs/launchguard-public-demo-mobile.png`: mobile public demo proof.
+- `web/public/launchguard-risk-map.png`: hero visual used by the public demo.
 
 ## V1 Safety Note
 

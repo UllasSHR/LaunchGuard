@@ -29,6 +29,7 @@ export async function scanProject(projectPath: string): Promise<ScanReport> {
 export function createScanReport(
   scanResult: FileScanResult,
   startedAt = Date.now(),
+  limits = SCAN_LIMITS,
 ): ScanReport {
   const findings = runLaunchChecks(scanResult.files);
   const summary = countBySeverity(findings);
@@ -48,7 +49,7 @@ export function createScanReport(
     scannedBytes: scanResult.scannedBytes,
     summary,
     findings,
-    limits: SCAN_LIMITS,
+    limits,
   };
 }
 
