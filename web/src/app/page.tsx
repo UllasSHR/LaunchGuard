@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 
 import { buildHtmlReport, buildReportFileName } from "@/lib/report/htmlReport";
@@ -8,21 +7,33 @@ import type { Finding, ScanReport, Severity } from "@/lib/scanner/types";
 
 import styles from "./page.module.css";
 
-const defaultProjectPath = "demo:broken-next-app";
+const defaultProjectPath = "";
 const severityOrder: Severity[] = ["critical", "warning", "pass", "info"];
-const coverageItems = ["Secrets", "Auth", "Payments", "AI cost", "Supabase"];
+const paidPlanItems = [
+  "Top 3 launch risks ranked by what to fix first",
+  "What is real, what to ignore, and what needs a manual check",
+  "Agent-ready prompts tailored to your repo and stack",
+  "Verification steps for auth, payments, AI cost, and data access",
+  "One re-scan/read-back after fixes",
+];
+const blindSpotItems = [
+  "Supabase RLS and row ownership",
+  "Payment entitlement logic",
+  "Private repo environment setup",
+  "File uploads and user data access",
+];
 const workflowItems = [
   {
-    title: "Point at a repo",
-    text: "Use the hosted demo, paste a public GitHub URL, or run locally for private disk paths.",
+    title: "Scan for free",
+    text: "Paste a public GitHub repo and see the obvious AI-app launch risks LaunchGuard catches automatically.",
   },
   {
-    title: "Trace launch risks",
-    text: "The scanner checks files for exposed keys, weak routes, unsigned webhooks, and uncapped AI calls.",
+    title: "Check the blind spots",
+    text: "See what the scanner could not prove automatically, even when the detected findings look clean.",
   },
   {
-    title: "Ship with fixes",
-    text: "Every finding returns impact, evidence, and a fix prompt you can hand back to an agent.",
+    title: "Get the Fix Pack",
+    text: "Use the $9 Launch Fix Pack to rank risks, paste tailored prompts into your agent, and verify before launch.",
   },
 ];
 const severityLabels: Record<Severity, string> = {
@@ -101,6 +112,19 @@ export default function Home() {
     window.setTimeout(() => setCopyStatus(null), 1600);
   }
 
+  async function copyFixReportRequest() {
+    const targetLine = projectPath.trim()
+      ? `Repo / scan target: ${projectPath.trim()}`
+      : "Repo / scan target: [paste public repo URL or say you have a private scan report]";
+    const message = `I want the $9 LaunchGuard Launch Fix Pack.\n\n${targetLine}\n\nPlease review the detected risks, call out blind spots the scanner cannot prove automatically, rank the top things to fix before launch, and send agent-ready prompts plus verification steps I can use in Codex/Claude/Cursor.`;
+    const copied = await copyText(message);
+    setCopyStatus({
+      id: "fix-report-request",
+      status: copied ? "copied" : "failed",
+    });
+    window.setTimeout(() => setCopyStatus(null), 1800);
+  }
+
   function downloadReport(reportToDownload: ScanReport) {
     const html = buildHtmlReport(reportToDownload);
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -128,82 +152,117 @@ export default function Home() {
     <main className={styles.shell}>
       <header className={styles.topbar}>
         <div className={styles.brand}>
-          <span className={styles.brandMark}>LG</span>
+          <span className={styles.brandMark} aria-hidden="true">LG</span>
           <span className={styles.brandName}>LaunchGuard</span>
         </div>
         <nav className={styles.navLinks} aria-label="Primary navigation">
           <a href="#scan">Scan</a>
           <a href="#report">Report</a>
-          <a href="#workflow">Workflow</a>
+          <a href="#pricing">Fix Pack</a>
         </nav>
-        <span className={styles.localBadge}>Public demo</span>
+        <span className={styles.localBadge}>Fix Pack</span>
       </header>
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>Pre-deploy risk scanner</p>
+          <p className={styles.eyebrow}>For AI-built apps before launch</p>
           <h1>
-            Find <em>launch blockers</em> before{" "}
-            <span>AI-built apps</span> go live.
+            Scan your AI app. <em>Fix what matters.</em>
           </h1>
           <p className={styles.heroText}>
-            LaunchGuard turns a codebase into a{" "}
-            <em className={styles.textFlourish}>plain-English</em> launch
-            report: secrets, auth gaps, payment webhooks, AI spend controls,
-            and the fix prompts to clean them up.
+            Run a free repo scan for obvious AI-app launch risks. If you want a
+            launch decision, get the <em className={styles.textFlourish}>Fix Pack</em>:
+            top risks, scanner blind spots, agent prompts, and verification steps.
           </p>
 
-          <form id="scan" className={styles.commandPanel} onSubmit={runScan}>
-            <div className={styles.commandHeader}>
-              <span className={styles.liveDot} />
+          <div className={styles.heroActions}>
+            <a className={styles.primaryLink} href="#scan">
+              Run free scan
+            </a>
+            <a className={styles.secondaryLink} href="#pricing">
+              See Fix Pack
+            </a>
+          </div>
+        </div>
+
+        <div className={styles.visualStage} aria-label="LaunchGuard scan preview">
+          <div className={styles.previewHeader}>
+            <span>LaunchGuard scanner</span>
+          </div>
+          <div className={styles.previewCard}>
+            <div className={styles.previewWarning}>
+              <span aria-hidden="true">!</span>
               <div>
-                <p className={styles.commandTitle}>Scan launch risk</p>
-                <p className={styles.commandMeta}>Demo, public GitHub, or localhost path</p>
+                <strong>Warning</strong>
+                <p>Route changes user credits before guard checks.</p>
               </div>
             </div>
-            <label className={styles.pathLabel} htmlFor="projectPath">
-              Scan target
-            </label>
-            <div className={styles.pathControl}>
-              <input
-                id="projectPath"
-                placeholder="https://github.com/owner/repo"
-                value={projectPath}
-                onChange={(event) => setProjectPath(event.target.value)}
-                spellCheck={false}
-              />
-              <button type="submit" disabled={scanState.status === "loading"}>
-                <span>{scanState.status === "loading" ? "Scanning" : "Run scan"}</span>
-              </button>
+            <pre className={styles.codePreview}>
+              <code>
+                <span className={styles.tokenKeyword}>export async function</span>{" "}
+                <span className={styles.tokenFunction}>POST</span>
+                <span className={styles.tokenMuted}>(req: Request) {"{"}</span>
+                {"\n  "}
+                <span className={styles.tokenKeyword}>const</span>{" "}
+                <span className={styles.tokenVar}>body</span>{" "}
+                <span className={styles.tokenMuted}>= await req.json();</span>
+                {"\n\n  "}
+                <span className={styles.tokenKeyword}>await</span>{" "}
+                <span className={styles.tokenFunction}>chargeCredits</span>
+                <span className={styles.tokenMuted}>(body.userId);</span>
+                {"\n  "}
+                <span className={styles.tokenKeyword}>const</span>{" "}
+                <span className={styles.tokenVar}>result</span>{" "}
+                <span className={styles.tokenMuted}>= await </span>
+                <span className={styles.tokenFunction}>runAgent</span>
+                <span className={styles.tokenMuted}>(body.task);</span>
+                {"\n\n  "}
+                <span className={styles.tokenKeyword}>return</span>{" "}
+                <span className={styles.tokenFunction}>Response.json</span>
+                <span className={styles.tokenMuted}>({"{"} result {"}"});</span>
+                {"\n"}
+                <span className={styles.tokenMuted}>{"}"}</span>
+              </code>
+            </pre>
+            <div className={styles.fixNote}>
+              <span>Fix Pack</span>
+              <p>Get the exact agent prompt, patch order, and verification steps.</p>
             </div>
-            <p className={styles.pathHint}>
-              Public hosting accepts <code>demo:broken-next-app</code> or a
-              public GitHub repo URL. Localhost can still scan real folders.
-            </p>
-          </form>
-
-          <div className={styles.coverageRail} aria-label="Scan coverage">
-            {coverageItems.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
           </div>
         </div>
+      </section>
 
-        <div className={styles.visualStage} aria-label="Repository risk map preview">
-          <Image
-            className={styles.heroImage}
-            src="/launchguard-risk-map.png"
-            alt="Abstract repository scan map with risk markers and deployment checks"
-            width={1717}
-            height={916}
-            priority
-          />
-          <div className={styles.visualOverlay}>
-            <span>Demo report</span>
-            <strong>4 critical</strong>
-            <small>2 warnings / 6 files</small>
+      <section className={styles.scanDock}>
+        <form id="scan" className={styles.commandPanel} onSubmit={runScan}>
+          <div className={styles.commandHeader}>
+            <span className={styles.liveDot} />
+            <div>
+              <p className={styles.commandTitle}>Free automated scan</p>
+              <p className={styles.commandMeta}>
+                Find obvious issues. See blind spots. Buy the Fix Pack only if useful.
+              </p>
+            </div>
           </div>
-        </div>
+          <label className={styles.pathLabel} htmlFor="projectPath">
+            Scan target
+          </label>
+          <div className={styles.pathControl}>
+            <input
+              id="projectPath"
+              placeholder="https://github.com/owner/repo"
+              value={projectPath}
+              onChange={(event) => setProjectPath(event.target.value)}
+              spellCheck={false}
+            />
+            <button type="submit" disabled={scanState.status === "loading"}>
+              <span>{scanState.status === "loading" ? "Scanning" : "Run scan"}</span>
+            </button>
+          </div>
+          <p className={styles.pathHint}>
+            Public GitHub repos work here. Private projects can run locally and use the
+            paid Launch Fix Pack from the scan output.
+          </p>
+        </form>
       </section>
 
       {scanState.status === "error" ? (
@@ -225,6 +284,17 @@ export default function Home() {
                 onClick={() => downloadReport(report)}
               >
                 Download HTML report
+              </button>
+              <button
+                className={styles.fixReportButton}
+                type="button"
+                onClick={copyFixReportRequest}
+              >
+                {copyStatus?.id === "fix-report-request"
+                  ? copyStatus.status === "copied"
+                    ? "Request copied"
+                    : "Copy failed"
+                  : "Get $9 Fix Pack"}
               </button>
             </div>
             <div
@@ -249,6 +319,29 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <section className={styles.scanUpsell}>
+            <div>
+              <p className={styles.eyebrow}>What happens after the scan?</p>
+              <h3>Clean scan does not always mean safe to launch.</h3>
+              <p>
+                The free scan shows detected risks. The $9 Launch Fix Pack ranks
+                what matters, explains what the scanner could not prove, and
+                gives you agent prompts plus verification steps.
+              </p>
+            </div>
+            <button
+              className={styles.primaryDarkButton}
+              type="button"
+              onClick={copyFixReportRequest}
+            >
+              {copyStatus?.id === "fix-report-request"
+                ? copyStatus.status === "copied"
+                  ? "Request copied"
+                  : "Copy failed"
+                : "Copy $9 Fix Pack request"}
+            </button>
+          </section>
 
           <div className={styles.metricsGrid}>
             {severityOrder.map((severity) => (
@@ -309,7 +402,7 @@ export default function Home() {
                               ? copyStatus.status === "copied"
                                 ? "Copied"
                                 : "Copy failed"
-                              : "Copy fix prompt"}
+                              : "Copy starter prompt"}
                           </button>
                         </article>
                       ))}
@@ -321,11 +414,107 @@ export default function Home() {
         </section>
       ) : null}
 
+      <section id="pricing" className={styles.pricing}>
+        <div className={styles.pricingIntro}>
+          <p className={styles.eyebrow}>Paid plan</p>
+          <h2>
+            The free scan finds signals. The{" "}
+            <em>$9 Launch Fix Pack</em> tells you what to fix first.
+          </h2>
+          <p>
+            Built with AI and not sure what the scanner means? Send the repo or
+            local scan report. You get a short pre-launch plan that separates
+            real risks, false alarms, and blind spots before you ship.
+          </p>
+        </div>
+
+        <div className={styles.positioningGrid}>
+          <article>
+            <span>Free scan detects</span>
+            <h3>Obvious launch-risk signals</h3>
+            <p>
+              Secrets, unprotected routes, Stripe webhook mistakes, uncapped AI
+              calls, and Supabase service-role exposure.
+            </p>
+          </article>
+          <article>
+            <span>$9 Fix Pack reviews</span>
+            <h3>Blind spots the scanner cannot prove</h3>
+            <div className={styles.blindSpotList}>
+              {blindSpotItems.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </article>
+        </div>
+
+        <div className={styles.offerGrid}>
+          <article className={styles.freePlan}>
+            <span className={styles.planLabel}>Free</span>
+            <h3>Automated scan</h3>
+            <p>Best when you want a quick first pass on a public GitHub repo.</p>
+            <strong>$0</strong>
+            <ul>
+              <li>Public GitHub repo scan</li>
+              <li>Risk categories and launch score</li>
+              <li>Starter prompts for detected findings</li>
+            </ul>
+            <a href="#scan">Run free scan</a>
+          </article>
+
+          <article className={styles.paidPlan}>
+            <span className={styles.planLabel}>Launch price</span>
+            <h3>Launch Fix Pack</h3>
+            <p>
+              Best when you want the scan translated into a clear fix order,
+              tailored agent prompts, and proof that the fixes worked.
+            </p>
+            <strong>$9</strong>
+            <ul>
+              {paidPlanItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <button type="button" onClick={copyFixReportRequest}>
+              {copyStatus?.id === "fix-report-request"
+                ? copyStatus.status === "copied"
+                  ? "Request copied"
+                  : "Copy failed"
+                : "Copy $9 Fix Pack request"}
+            </button>
+          </article>
+        </div>
+
+        <div className={styles.objectionGrid}>
+          <article>
+            <h3>Private repo?</h3>
+            <p>
+              Run LaunchGuard locally or send the generated report. Your code
+              does not need to become public for the paid Launch Fix Pack.
+            </p>
+          </article>
+          <article>
+            <h3>Clean scan?</h3>
+            <p>
+              Use the paid pack to review the launch risks static checks cannot
+              prove, like RLS, entitlements, and private data access.
+            </p>
+          </article>
+          <article>
+            <h3>Need proof?</h3>
+            <p>
+              Use the verification steps to confirm fixes in auth, payments, AI
+              cost, and private data access before you ship.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section id="workflow" className={styles.workflow}>
         <div>
-          <p className={styles.eyebrow}>How it becomes the real product</p>
+          <p className={styles.eyebrow}>How it works</p>
           <h2>
-            From <em>repo</em> to launch report.
+            From <em>repo</em> to launch decision.
           </h2>
         </div>
         <div className={styles.workflowGrid}>
@@ -335,6 +524,36 @@ export default function Home() {
               <p>{item.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className={styles.terms}>
+        <div>
+          <p className={styles.eyebrow}>Terms</p>
+          <h2>Practical launch review. Not a full security audit.</h2>
+        </div>
+        <div className={styles.termsGrid}>
+          <article>
+            <h3>Scope</h3>
+            <p>
+              LaunchGuard uses heuristic checks and human-readable review notes.
+              It can miss issues and does not replace a professional security audit.
+            </p>
+          </article>
+          <article>
+            <h3>Use</h3>
+            <p>
+              Treat every finding as a launch checklist item. Verify fixes in your
+              own app, database, payment provider, and deployment environment.
+            </p>
+          </article>
+          <article>
+            <h3>Guarantee</h3>
+            <p>
+              The Fix Pack includes a 30-day refund guarantee if it does not give
+              you at least one useful fix or launch risk insight.
+            </p>
+          </article>
         </div>
       </section>
     </main>
