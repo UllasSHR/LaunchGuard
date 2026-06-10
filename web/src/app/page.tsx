@@ -10,6 +10,7 @@ import styles from "./page.module.css";
 const defaultProjectPath = "";
 const severityOrder: Severity[] = ["critical", "warning", "pass", "info"];
 const paidPlanItems = [
+  "Private interactive HTML report with the seven Fix Pack sections",
   "Top 3 launch risks ranked by what to fix first",
   "What is real, what to ignore, and what needs a manual check",
   "Agent-ready prompts tailored to your repo and stack",
@@ -33,7 +34,7 @@ const workflowItems = [
   },
   {
     title: "Get the Fix Pack",
-    text: "Use the $9 Launch Fix Pack to rank risks, paste tailored prompts into your agent, and verify before launch.",
+    text: "Use the $9 Launch Fix Pack to get a private interactive HTML report with fix order, prompts, and verification.",
   },
 ];
 const severityLabels: Record<Severity, string> = {
@@ -42,6 +43,7 @@ const severityLabels: Record<Severity, string> = {
   pass: "Passed",
   info: "Info",
 };
+const fixPackCheckoutPath = "/fix-pack/checkout";
 
 type ScanState =
   | { status: "idle" }
@@ -112,19 +114,6 @@ export default function Home() {
     window.setTimeout(() => setCopyStatus(null), 1600);
   }
 
-  async function copyFixReportRequest() {
-    const targetLine = projectPath.trim()
-      ? `Repo / scan target: ${projectPath.trim()}`
-      : "Repo / scan target: [paste public repo URL or say you have a private scan report]";
-    const message = `I want the $9 LaunchGuard Launch Fix Pack.\n\n${targetLine}\n\nPlease review the detected risks, call out blind spots the scanner cannot prove automatically, rank the top things to fix before launch, and send agent-ready prompts plus verification steps I can use in Codex/Claude/Cursor.`;
-    const copied = await copyText(message);
-    setCopyStatus({
-      id: "fix-report-request",
-      status: copied ? "copied" : "failed",
-    });
-    window.setTimeout(() => setCopyStatus(null), 1800);
-  }
-
   function downloadReport(reportToDownload: ScanReport) {
     const html = buildHtmlReport(reportToDownload);
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
@@ -160,7 +149,9 @@ export default function Home() {
           <a href="#report">Report</a>
           <a href="#pricing">Fix Pack</a>
         </nav>
-        <span className={styles.localBadge}>Fix Pack</span>
+        <a className={styles.localBadge} href="#pricing">
+          Fix Pack
+        </a>
       </header>
 
       <section className={styles.hero}>
@@ -285,17 +276,7 @@ export default function Home() {
               >
                 Download HTML report
               </button>
-              <button
-                className={styles.fixReportButton}
-                type="button"
-                onClick={copyFixReportRequest}
-              >
-                {copyStatus?.id === "fix-report-request"
-                  ? copyStatus.status === "copied"
-                    ? "Request copied"
-                    : "Copy failed"
-                  : "Get $9 Fix Pack"}
-              </button>
+              {renderFixPackCta(styles.fixReportButton, "Buy Fix Pack")}
             </div>
             <div
               className={`${styles.scoreDial} ${styles[scoreTone]}`}
@@ -330,17 +311,7 @@ export default function Home() {
                 gives you agent prompts plus verification steps.
               </p>
             </div>
-            <button
-              className={styles.primaryDarkButton}
-              type="button"
-              onClick={copyFixReportRequest}
-            >
-              {copyStatus?.id === "fix-report-request"
-                ? copyStatus.status === "copied"
-                  ? "Request copied"
-                  : "Copy failed"
-                : "Copy $9 Fix Pack request"}
-            </button>
+            {renderFixPackCta(styles.primaryDarkButton, "Buy Fix Pack")}
           </section>
 
           <div className={styles.metricsGrid}>
@@ -423,8 +394,8 @@ export default function Home() {
           </h2>
           <p>
             Built with AI and not sure what the scanner means? Send the repo or
-            local scan report. You get a short pre-launch plan that separates
-            real risks, false alarms, and blind spots before you ship.
+            local scan report. You get a private interactive HTML report that
+            separates real risks, false alarms, and blind spots before you ship.
           </p>
         </div>
 
@@ -475,13 +446,10 @@ export default function Home() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <button type="button" onClick={copyFixReportRequest}>
-              {copyStatus?.id === "fix-report-request"
-                ? copyStatus.status === "copied"
-                  ? "Request copied"
-                  : "Copy failed"
-                : "Copy $9 Fix Pack request"}
-            </button>
+            {renderFixPackCta(styles.paymentButton, "Buy Fix Pack")}
+            <a className={styles.sampleReportLink} href="/fix-pack/sample-report">
+              View sample HTML report
+            </a>
           </article>
         </div>
 
@@ -497,7 +465,7 @@ export default function Home() {
             <h3>Clean scan?</h3>
             <p>
               Use the paid pack to review the launch risks static checks cannot
-              prove, like RLS, entitlements, and private data access.
+              prove, like RLS, entitlements, private data access, and payment setup.
             </p>
           </article>
           <article>
@@ -558,6 +526,14 @@ export default function Home() {
       </section>
     </main>
   );
+
+  function renderFixPackCta(className: string, label: string) {
+    return (
+      <a className={className} href={fixPackCheckoutPath}>
+        {label}
+      </a>
+    );
+  }
 }
 
 function formatBytes(bytes: number) {
