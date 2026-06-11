@@ -15,12 +15,16 @@ edge cases, and broader career relevance in his own words.
 - [x] Proof screenshot saved at `docs/launchguard-v1-report.png`.
 - [x] Working checkpoint committed: `e5f123d Build LaunchGuard v1 scanner`.
 - [x] Scanner eval harness added at `web/scripts/eval-scanner.ts`.
-- [x] Hosted-safe demo scan added with `demo:broken-next-app`.
+- [x] Hosted app now accepts public GitHub repo URLs; the broken app remains an
+  internal eval fixture only.
 - [x] Public demo UI polish added with a risk-map hero visual.
 - [x] Production browser proof saved at `docs/launchguard-public-demo.png` and
   `docs/launchguard-public-demo-mobile.png`.
 - [x] Hosted-safe public GitHub repo URL scanning added.
 - [x] Downloadable standalone HTML report generator added.
+- [x] Production deployed at `https://launchguard-v1.vercel.app`.
+- [x] Production verified: page returned 200, public GitHub scan returned a
+  report, and `demo:broken-next-app` was rejected with 403.
 
 ## Stage 1: Scope, Next.js, TypeScript, And Project Shape
 

@@ -1,4 +1,3 @@
-import { DEMO_PROJECT_PATH, scanDemoProject } from "@/lib/scanner/demoProject";
 import { isGitHubRepoTarget, scanGitHubRepo } from "@/lib/scanner/githubRepo";
 import { scanProject } from "@/lib/scanner/scanProject";
 
@@ -23,10 +22,6 @@ export async function POST(request: Request) {
 
   const projectPath = body.projectPath.trim();
 
-  if (projectPath === DEMO_PROJECT_PATH) {
-    return Response.json(scanDemoProject());
-  }
-
   if (isGitHubRepoTarget(projectPath)) {
     try {
       const report = await scanGitHubRepo(projectPath);
@@ -48,7 +43,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error:
-          "Hosted LaunchGuard only accepts demo scans or public GitHub repository URLs. Run locally to scan a real project path.",
+          "Hosted LaunchGuard accepts public GitHub repository URLs only. Run locally to scan a real project path.",
       },
       { status: 403 },
     );
